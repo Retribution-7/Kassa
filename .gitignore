@@ -1,0 +1,42 @@
+# dependencies
+node_modules/
+bun.lock
+
+# output
+out/
+dist/
+*.tgz
+
+# code coverage
+coverage/
+*.lcov
+
+# logs
+logs/
+*.log
+
+# documentation
+ТЗ_Касса_самообслуживания.md
+
+# dotenv environment variable files
+.env
+.env.*
+!.env.example
+
+# caches
+.cache/
+*.tsbuildinfo
+.biome/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# test
+*.spec.ts
