@@ -1,35 +1,43 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.2/schema.json",
+
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
+
   "files": {
     "ignoreUnknown": false
   },
+
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100
   },
+
   "linter": {
     "enabled": true,
     "rules": {
       "preset": "recommended",
+
       "correctness": {
         "noUnusedImports": "warn",
         "noUnusedVariables": "warn"
       },
+
       "style": {
         "noNonNullAssertion": "off"
       },
+
       "suspicious": {
         "noExplicitAny": "off"
       }
     }
   },
+
   "javascript": {
     "formatter": {
       "quoteStyle": "double",
@@ -37,16 +45,13 @@
       "semicolons": "always"
     }
   },
+
   "json": {
     "formatter": {
       "trailingCommas": "none"
     }
   },
-  "css": {
-    "formatter": {
-      "enabled": true
-    }
-  },
+
   "assist": {
     "enabled": true,
     "actions": {
@@ -54,5 +59,53 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+
+  "overrides": [
+    {
+      "includes": [
+        "server/**/*.ts",
+        "hardware-bridge/**/*.ts"
+      ],
+
+      "javascript": {
+        "parser": {
+          "unsafeParameterDecoratorsEnabled": true
+        }
+      },
+
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          },
+
+          "style": {
+            "useImportType": "off"
+          }
+        }
+      }
+    },
+
+    {
+      "includes": [
+        "client/**/*.{ts,tsx}"
+      ],
+
+      "linter": {
+        "rules": {
+          "style": {
+            "useImportType": "warn"
+          }
+        }
+      }
+    },
+
+    {
+      "includes": [
+        "packages/**/*.{ts,tsx}"
+      ]
+    }
+  ]
 }
