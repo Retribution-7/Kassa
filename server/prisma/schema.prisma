@@ -65,19 +65,19 @@ model WeightIncident {
 }
 
 model Transaction {
-  id            String            @id @default(uuid())
-  items         TransactionItem[]
-  totalAmount   Decimal           @db.Decimal(10, 2)
-  discount      Decimal           @default(0) @db.Decimal(10, 2)
-  finalAmount   Decimal           @db.Decimal(10, 2)
-  totalWeightG  Int
-  paymentMethod String
-  status        String            @default("completed")
-  loyaltyId     String?
-  loyalty       LoyaltyCard?      @relation(fields: [loyaltyId], references: [id])
-  receiptNum    String            @unique
-  incidentCount Int               @default(0)
-  createdAt     DateTime          @default(now())
+  id                String            @id @default(uuid())
+  items             TransactionItem[]
+  totalAmount       Decimal           @db.Decimal(10, 2)
+  discount          Decimal           @default(0) @db.Decimal(10, 2)
+  finalAmount       Decimal           @db.Decimal(10, 2)
+  totalWeightG      Int
+  paymentMethod     String
+  status            TransactionStatus @default(FAILED)
+  loyaltyCardNumber String?
+  loyalty           LoyaltyCard?      @relation(fields: [loyaltyCardNumber], references: [cardNumber])
+  receiptNum        String            @unique
+  incidentCount     Int               @default(0)
+  createdAt         DateTime          @default(now())
 }
 
 model TransactionItem {
@@ -98,7 +98,7 @@ model LoyaltyCard {
   phone        String?
   name         String?
   bonusBalance Int           @default(0)
-  level        String        @default("basic")
+  level        LoyaltyLevel  @default(BASIC)
   discount     Decimal       @default(0) @db.Decimal(5, 2)
   transactions Transaction[]
   createdAt    DateTime      @default(now())
@@ -108,4 +108,16 @@ model LoyaltyCard {
 enum Unit {
   PCS
   KG
+}
+
+enum TransactionStatus {
+  COMPLETED
+  PENDING
+  FAILED
+}
+
+enum LoyaltyLevel {
+  BASIC
+  SILVER
+  GOLD
 }

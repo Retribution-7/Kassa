@@ -45,7 +45,7 @@ export type ProductMinAggregateOutputType = {
   barcode: string | null
   name: string | null
   price: runtime.Decimal | null
-  unit: string | null
+  unit: $Enums.Unit | null
   weightGrams: number | null
   categoryId: string | null
   imageUrl: string | null
@@ -61,7 +61,7 @@ export type ProductMaxAggregateOutputType = {
   barcode: string | null
   name: string | null
   price: runtime.Decimal | null
-  unit: string | null
+  unit: $Enums.Unit | null
   weightGrams: number | null
   categoryId: string | null
   imageUrl: string | null
@@ -244,7 +244,7 @@ export type ProductGroupByOutputType = {
   barcode: string
   name: string
   price: runtime.Decimal
-  unit: string
+  unit: $Enums.Unit
   weightGrams: number
   categoryId: string
   imageUrl: string | null
@@ -283,7 +283,7 @@ export type ProductWhereInput = {
   barcode?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFilter<"Product"> | string
+  unit?: Prisma.EnumUnitFilter<"Product"> | $Enums.Unit
   weightGrams?: Prisma.IntFilter<"Product"> | number
   categoryId?: Prisma.StringFilter<"Product"> | string
   imageUrl?: Prisma.StringNullableFilter<"Product"> | string | null
@@ -320,7 +320,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   name?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFilter<"Product"> | string
+  unit?: Prisma.EnumUnitFilter<"Product"> | $Enums.Unit
   weightGrams?: Prisma.IntFilter<"Product"> | number
   categoryId?: Prisma.StringFilter<"Product"> | string
   imageUrl?: Prisma.StringNullableFilter<"Product"> | string | null
@@ -361,7 +361,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   barcode?: Prisma.StringWithAggregatesFilter<"Product"> | string
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
   price?: Prisma.DecimalWithAggregatesFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  unit?: Prisma.EnumUnitWithAggregatesFilter<"Product"> | $Enums.Unit
   weightGrams?: Prisma.IntWithAggregatesFilter<"Product"> | number
   categoryId?: Prisma.StringWithAggregatesFilter<"Product"> | string
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
@@ -377,7 +377,7 @@ export type ProductCreateInput = {
   barcode: string
   name: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: string
+  unit?: $Enums.Unit
   weightGrams: number
   imageUrl?: string | null
   inStock?: boolean
@@ -393,7 +393,7 @@ export type ProductUncheckedCreateInput = {
   barcode: string
   name: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: string
+  unit?: $Enums.Unit
   weightGrams: number
   categoryId: string
   imageUrl?: string | null
@@ -409,7 +409,7 @@ export type ProductUpdateInput = {
   barcode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitFieldUpdateOperationsInput | $Enums.Unit
   weightGrams?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -425,7 +425,7 @@ export type ProductUncheckedUpdateInput = {
   barcode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitFieldUpdateOperationsInput | $Enums.Unit
   weightGrams?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -441,7 +441,7 @@ export type ProductCreateManyInput = {
   barcode: string
   name: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: string
+  unit?: $Enums.Unit
   weightGrams: number
   categoryId: string
   imageUrl?: string | null
@@ -457,7 +457,7 @@ export type ProductUpdateManyMutationInput = {
   barcode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitFieldUpdateOperationsInput | $Enums.Unit
   weightGrams?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -472,7 +472,7 @@ export type ProductUncheckedUpdateManyInput = {
   barcode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitFieldUpdateOperationsInput | $Enums.Unit
   weightGrams?: Prisma.IntFieldUpdateOperationsInput | number
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -567,6 +567,10 @@ export type DecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type EnumUnitFieldUpdateOperationsInput = {
+  set?: $Enums.Unit
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -642,7 +646,7 @@ export type ProductCreateWithoutCategoryInput = {
   barcode: string
   name: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: string
+  unit?: $Enums.Unit
   weightGrams: number
   imageUrl?: string | null
   inStock?: boolean
@@ -657,7 +661,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   barcode: string
   name: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: string
+  unit?: $Enums.Unit
   weightGrams: number
   imageUrl?: string | null
   inStock?: boolean
@@ -701,7 +705,7 @@ export type ProductScalarWhereInput = {
   barcode?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
   price?: Prisma.DecimalFilter<"Product"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFilter<"Product"> | string
+  unit?: Prisma.EnumUnitFilter<"Product"> | $Enums.Unit
   weightGrams?: Prisma.IntFilter<"Product"> | number
   categoryId?: Prisma.StringFilter<"Product"> | string
   imageUrl?: Prisma.StringNullableFilter<"Product"> | string | null
@@ -717,7 +721,7 @@ export type ProductCreateManyCategoryInput = {
   barcode: string
   name: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: string
+  unit?: $Enums.Unit
   weightGrams: number
   imageUrl?: string | null
   inStock?: boolean
@@ -732,7 +736,7 @@ export type ProductUpdateWithoutCategoryInput = {
   barcode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitFieldUpdateOperationsInput | $Enums.Unit
   weightGrams?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -747,7 +751,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   barcode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitFieldUpdateOperationsInput | $Enums.Unit
   weightGrams?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -762,7 +766,7 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   barcode?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  unit?: Prisma.StringFieldUpdateOperationsInput | string
+  unit?: Prisma.EnumUnitFieldUpdateOperationsInput | $Enums.Unit
   weightGrams?: Prisma.IntFieldUpdateOperationsInput | number
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -862,7 +866,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     barcode: string
     name: string
     price: runtime.Decimal
-    unit: string
+    unit: $Enums.Unit
     weightGrams: number
     categoryId: string
     imageUrl: string | null
@@ -1299,7 +1303,7 @@ export interface ProductFieldRefs {
   readonly barcode: Prisma.FieldRef<"Product", 'String'>
   readonly name: Prisma.FieldRef<"Product", 'String'>
   readonly price: Prisma.FieldRef<"Product", 'Decimal'>
-  readonly unit: Prisma.FieldRef<"Product", 'String'>
+  readonly unit: Prisma.FieldRef<"Product", 'Unit'>
   readonly weightGrams: Prisma.FieldRef<"Product", 'Int'>
   readonly categoryId: Prisma.FieldRef<"Product", 'String'>
   readonly imageUrl: Prisma.FieldRef<"Product", 'String'>

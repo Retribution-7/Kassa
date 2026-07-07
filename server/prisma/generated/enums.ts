@@ -9,7 +9,9 @@
 * 🟢 You can import this file directly.
 */
 
+export const Unit = {
+  PCS: 'PCS',
+  KG: 'KG'
+} as const
 
-
-// This file is empty because there are no enums in the schema.
-export {}
+export type Unit = (typeof Unit)[keyof typeof Unit]

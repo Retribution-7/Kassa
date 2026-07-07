@@ -144,7 +144,7 @@ export const TransactionScalarFieldEnum = {
   totalWeightG: 'totalWeightG',
   paymentMethod: 'paymentMethod',
   status: 'status',
-  loyaltyId: 'loyaltyId',
+  loyaltyCardNumber: 'loyaltyCardNumber',
   receiptNum: 'receiptNum',
   incidentCount: 'incidentCount',
   createdAt: 'createdAt'

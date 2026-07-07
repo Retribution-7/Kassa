@@ -50,7 +50,7 @@ export type TransactionMinAggregateOutputType = {
   totalWeightG: number | null
   paymentMethod: string | null
   status: string | null
-  loyaltyId: string | null
+  loyaltyCardNumber: string | null
   receiptNum: string | null
   incidentCount: number | null
   createdAt: Date | null
@@ -64,7 +64,7 @@ export type TransactionMaxAggregateOutputType = {
   totalWeightG: number | null
   paymentMethod: string | null
   status: string | null
-  loyaltyId: string | null
+  loyaltyCardNumber: string | null
   receiptNum: string | null
   incidentCount: number | null
   createdAt: Date | null
@@ -78,7 +78,7 @@ export type TransactionCountAggregateOutputType = {
   totalWeightG: number
   paymentMethod: number
   status: number
-  loyaltyId: number
+  loyaltyCardNumber: number
   receiptNum: number
   incidentCount: number
   createdAt: number
@@ -110,7 +110,7 @@ export type TransactionMinAggregateInputType = {
   totalWeightG?: true
   paymentMethod?: true
   status?: true
-  loyaltyId?: true
+  loyaltyCardNumber?: true
   receiptNum?: true
   incidentCount?: true
   createdAt?: true
@@ -124,7 +124,7 @@ export type TransactionMaxAggregateInputType = {
   totalWeightG?: true
   paymentMethod?: true
   status?: true
-  loyaltyId?: true
+  loyaltyCardNumber?: true
   receiptNum?: true
   incidentCount?: true
   createdAt?: true
@@ -138,7 +138,7 @@ export type TransactionCountAggregateInputType = {
   totalWeightG?: true
   paymentMethod?: true
   status?: true
-  loyaltyId?: true
+  loyaltyCardNumber?: true
   receiptNum?: true
   incidentCount?: true
   createdAt?: true
@@ -239,7 +239,7 @@ export type TransactionGroupByOutputType = {
   totalWeightG: number
   paymentMethod: string
   status: string
-  loyaltyId: string | null
+  loyaltyCardNumber: string | null
   receiptNum: string
   incidentCount: number
   createdAt: Date
@@ -276,7 +276,7 @@ export type TransactionWhereInput = {
   totalWeightG?: Prisma.IntFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringFilter<"Transaction"> | string
   status?: Prisma.StringFilter<"Transaction"> | string
-  loyaltyId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  loyaltyCardNumber?: Prisma.StringNullableFilter<"Transaction"> | string | null
   receiptNum?: Prisma.StringFilter<"Transaction"> | string
   incidentCount?: Prisma.IntFilter<"Transaction"> | number
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -292,7 +292,7 @@ export type TransactionOrderByWithRelationInput = {
   totalWeightG?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  loyaltyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  loyaltyCardNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   receiptNum?: Prisma.SortOrder
   incidentCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -312,7 +312,7 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   totalWeightG?: Prisma.IntFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringFilter<"Transaction"> | string
   status?: Prisma.StringFilter<"Transaction"> | string
-  loyaltyId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  loyaltyCardNumber?: Prisma.StringNullableFilter<"Transaction"> | string | null
   incidentCount?: Prisma.IntFilter<"Transaction"> | number
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
   items?: Prisma.TransactionItemListRelationFilter
@@ -327,7 +327,7 @@ export type TransactionOrderByWithAggregationInput = {
   totalWeightG?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  loyaltyId?: Prisma.SortOrderInput | Prisma.SortOrder
+  loyaltyCardNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   receiptNum?: Prisma.SortOrder
   incidentCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -349,7 +349,7 @@ export type TransactionScalarWhereWithAggregatesInput = {
   totalWeightG?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   status?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
-  loyaltyId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  loyaltyCardNumber?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   receiptNum?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   incidentCount?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Transaction"> | Date | string
@@ -378,7 +378,7 @@ export type TransactionUncheckedCreateInput = {
   totalWeightG: number
   paymentMethod: string
   status?: string
-  loyaltyId?: string | null
+  loyaltyCardNumber?: string | null
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -408,7 +408,7 @@ export type TransactionUncheckedUpdateInput = {
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  loyaltyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyCardNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -423,7 +423,7 @@ export type TransactionCreateManyInput = {
   totalWeightG: number
   paymentMethod: string
   status?: string
-  loyaltyId?: string | null
+  loyaltyCardNumber?: string | null
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -450,7 +450,7 @@ export type TransactionUncheckedUpdateManyInput = {
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  loyaltyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyCardNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -464,7 +464,7 @@ export type TransactionCountOrderByAggregateInput = {
   totalWeightG?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  loyaltyId?: Prisma.SortOrder
+  loyaltyCardNumber?: Prisma.SortOrder
   receiptNum?: Prisma.SortOrder
   incidentCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -486,7 +486,7 @@ export type TransactionMaxOrderByAggregateInput = {
   totalWeightG?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  loyaltyId?: Prisma.SortOrder
+  loyaltyCardNumber?: Prisma.SortOrder
   receiptNum?: Prisma.SortOrder
   incidentCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -500,7 +500,7 @@ export type TransactionMinOrderByAggregateInput = {
   totalWeightG?: Prisma.SortOrder
   paymentMethod?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  loyaltyId?: Prisma.SortOrder
+  loyaltyCardNumber?: Prisma.SortOrder
   receiptNum?: Prisma.SortOrder
   incidentCount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -607,7 +607,7 @@ export type TransactionUncheckedCreateWithoutItemsInput = {
   totalWeightG: number
   paymentMethod: string
   status?: string
-  loyaltyId?: string | null
+  loyaltyCardNumber?: string | null
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -651,7 +651,7 @@ export type TransactionUncheckedUpdateWithoutItemsInput = {
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.StringFieldUpdateOperationsInput | string
-  loyaltyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyCardNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -722,7 +722,7 @@ export type TransactionScalarWhereInput = {
   totalWeightG?: Prisma.IntFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringFilter<"Transaction"> | string
   status?: Prisma.StringFilter<"Transaction"> | string
-  loyaltyId?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  loyaltyCardNumber?: Prisma.StringNullableFilter<"Transaction"> | string | null
   receiptNum?: Prisma.StringFilter<"Transaction"> | string
   incidentCount?: Prisma.IntFilter<"Transaction"> | number
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -821,7 +821,7 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   totalWeightG?: boolean
   paymentMethod?: boolean
   status?: boolean
-  loyaltyId?: boolean
+  loyaltyCardNumber?: boolean
   receiptNum?: boolean
   incidentCount?: boolean
   createdAt?: boolean
@@ -838,7 +838,7 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   totalWeightG?: boolean
   paymentMethod?: boolean
   status?: boolean
-  loyaltyId?: boolean
+  loyaltyCardNumber?: boolean
   receiptNum?: boolean
   incidentCount?: boolean
   createdAt?: boolean
@@ -853,7 +853,7 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   totalWeightG?: boolean
   paymentMethod?: boolean
   status?: boolean
-  loyaltyId?: boolean
+  loyaltyCardNumber?: boolean
   receiptNum?: boolean
   incidentCount?: boolean
   createdAt?: boolean
@@ -868,13 +868,13 @@ export type TransactionSelectScalar = {
   totalWeightG?: boolean
   paymentMethod?: boolean
   status?: boolean
-  loyaltyId?: boolean
+  loyaltyCardNumber?: boolean
   receiptNum?: boolean
   incidentCount?: boolean
   createdAt?: boolean
 }
 
-export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "totalAmount" | "discount" | "finalAmount" | "totalWeightG" | "paymentMethod" | "status" | "loyaltyId" | "receiptNum" | "incidentCount" | "createdAt", ExtArgs["result"]["transaction"]>
+export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "totalAmount" | "discount" | "finalAmount" | "totalWeightG" | "paymentMethod" | "status" | "loyaltyCardNumber" | "receiptNum" | "incidentCount" | "createdAt", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.Transaction$itemsArgs<ExtArgs>
   loyalty?: boolean | Prisma.Transaction$loyaltyArgs<ExtArgs>
@@ -901,7 +901,7 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     totalWeightG: number
     paymentMethod: string
     status: string
-    loyaltyId: string | null
+    loyaltyCardNumber: string | null
     receiptNum: string
     incidentCount: number
     createdAt: Date
@@ -1337,7 +1337,7 @@ export interface TransactionFieldRefs {
   readonly totalWeightG: Prisma.FieldRef<"Transaction", 'Int'>
   readonly paymentMethod: Prisma.FieldRef<"Transaction", 'String'>
   readonly status: Prisma.FieldRef<"Transaction", 'String'>
-  readonly loyaltyId: Prisma.FieldRef<"Transaction", 'String'>
+  readonly loyaltyCardNumber: Prisma.FieldRef<"Transaction", 'String'>
   readonly receiptNum: Prisma.FieldRef<"Transaction", 'String'>
   readonly incidentCount: Prisma.FieldRef<"Transaction", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Transaction", 'DateTime'>

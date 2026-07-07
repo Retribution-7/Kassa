@@ -1035,7 +1035,7 @@ export const TransactionScalarFieldEnum = {
   totalWeightG: 'totalWeightG',
   paymentMethod: 'paymentMethod',
   status: 'status',
-  loyaltyId: 'loyaltyId',
+  loyaltyCardNumber: 'loyaltyCardNumber',
   receiptNum: 'receiptNum',
   incidentCount: 'incidentCount',
   createdAt: 'createdAt'
@@ -1144,6 +1144,20 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Unit'
+ */
+export type EnumUnitFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Unit'>
+    
+
+
+/**
+ * Reference to a field of type 'Unit[]'
+ */
+export type ListEnumUnitFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Unit[]'>
     
 
 
