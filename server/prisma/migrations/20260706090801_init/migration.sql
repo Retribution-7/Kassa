@@ -1,10 +1,13 @@
+-- CreateEnum
+CREATE TYPE "Unit" AS ENUM ('PCS', 'KG');
+
 -- CreateTable
 CREATE TABLE "Product" (
     "id" TEXT NOT NULL,
     "barcode" TEXT NOT NULL,
     "name" TEXT NOT NULL,
     "price" DECIMAL(10,2) NOT NULL,
-    "unit" TEXT NOT NULL DEFAULT 'шт',
+    "unit" "Unit" NOT NULL DEFAULT 'PCS',
     "weightGrams" INTEGER NOT NULL,
     "categoryId" TEXT NOT NULL,
     "imageUrl" TEXT,
