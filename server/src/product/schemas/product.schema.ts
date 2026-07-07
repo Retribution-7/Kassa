@@ -1,8 +1,9 @@
 import { Decimal } from "@prisma/client/runtime/client";
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
+import { Unit } from "../../../prisma/generated/enums";
 
-export const UnitEnum = z.enum(["PCS", "KG"]);
+export const UnitEnum = z.enum(Unit);
 
 export const CreateProductSchema = z.object({
   barcode: z.string(),
