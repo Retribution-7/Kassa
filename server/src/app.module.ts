@@ -5,9 +5,10 @@ import { CategoryModule } from "./category/category.module";
 import { LoyaltyModule } from "./loyalty/loyalty.module";
 import { ProductModule } from "./product/product.module";
 import { TransactionModule } from "./transaction/transaction.module";
+import { IncidentModule } from "./incident/incident.module";
 
 @Module({
-  imports: [ProductModule, CategoryModule, TransactionModule, LoyaltyModule],
+  imports: [ProductModule, CategoryModule, TransactionModule, LoyaltyModule, IncidentModule],
   controllers: [AppController],
   providers: [AppService],
 })
