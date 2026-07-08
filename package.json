@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "concurrently \"bun run dev:server\" \"bun run dev:client\" \"bun run dev:bridge\"",
     "dev:server": "bun run --cwd server start:dev",
-    "dev:client": "bun run --cwd client dev",
+    "dev:client": "cd client && bun run dev",
     "dev:bridge": "bun run --cwd hardware-bridge dev",
     "build": "bun run --cwd client build && bun run --cwd server build",
     "lint": "biome check .",
