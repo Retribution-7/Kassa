@@ -49,7 +49,7 @@ export type TransactionMinAggregateOutputType = {
   finalAmount: runtime.Decimal | null
   totalWeightG: number | null
   paymentMethod: string | null
-  status: string | null
+  status: $Enums.TransactionStatus | null
   loyaltyCardNumber: string | null
   receiptNum: string | null
   incidentCount: number | null
@@ -63,7 +63,7 @@ export type TransactionMaxAggregateOutputType = {
   finalAmount: runtime.Decimal | null
   totalWeightG: number | null
   paymentMethod: string | null
-  status: string | null
+  status: $Enums.TransactionStatus | null
   loyaltyCardNumber: string | null
   receiptNum: string | null
   incidentCount: number | null
@@ -238,7 +238,7 @@ export type TransactionGroupByOutputType = {
   finalAmount: runtime.Decimal
   totalWeightG: number
   paymentMethod: string
-  status: string
+  status: $Enums.TransactionStatus
   loyaltyCardNumber: string | null
   receiptNum: string
   incidentCount: number
@@ -275,7 +275,7 @@ export type TransactionWhereInput = {
   finalAmount?: Prisma.DecimalFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringFilter<"Transaction"> | string
-  status?: Prisma.StringFilter<"Transaction"> | string
+  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
   loyaltyCardNumber?: Prisma.StringNullableFilter<"Transaction"> | string | null
   receiptNum?: Prisma.StringFilter<"Transaction"> | string
   incidentCount?: Prisma.IntFilter<"Transaction"> | number
@@ -311,7 +311,7 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   finalAmount?: Prisma.DecimalFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringFilter<"Transaction"> | string
-  status?: Prisma.StringFilter<"Transaction"> | string
+  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
   loyaltyCardNumber?: Prisma.StringNullableFilter<"Transaction"> | string | null
   incidentCount?: Prisma.IntFilter<"Transaction"> | number
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
@@ -348,7 +348,7 @@ export type TransactionScalarWhereWithAggregatesInput = {
   finalAmount?: Prisma.DecimalWithAggregatesFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
-  status?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
+  status?: Prisma.EnumTransactionStatusWithAggregatesFilter<"Transaction"> | $Enums.TransactionStatus
   loyaltyCardNumber?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   receiptNum?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   incidentCount?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
@@ -362,7 +362,7 @@ export type TransactionCreateInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -377,7 +377,7 @@ export type TransactionUncheckedCreateInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   loyaltyCardNumber?: string | null
   receiptNum: string
   incidentCount?: number
@@ -392,7 +392,7 @@ export type TransactionUpdateInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -407,7 +407,7 @@ export type TransactionUncheckedUpdateInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   loyaltyCardNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -422,7 +422,7 @@ export type TransactionCreateManyInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   loyaltyCardNumber?: string | null
   receiptNum: string
   incidentCount?: number
@@ -436,7 +436,7 @@ export type TransactionUpdateManyMutationInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -449,7 +449,7 @@ export type TransactionUncheckedUpdateManyInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   loyaltyCardNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -529,6 +529,10 @@ export type TransactionOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type EnumTransactionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.TransactionStatus
+}
+
 export type TransactionCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.TransactionCreateWithoutItemsInput, Prisma.TransactionUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutItemsInput
@@ -592,7 +596,7 @@ export type TransactionCreateWithoutItemsInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -606,7 +610,7 @@ export type TransactionUncheckedCreateWithoutItemsInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   loyaltyCardNumber?: string | null
   receiptNum: string
   incidentCount?: number
@@ -636,7 +640,7 @@ export type TransactionUpdateWithoutItemsInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -650,7 +654,7 @@ export type TransactionUncheckedUpdateWithoutItemsInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   loyaltyCardNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -664,7 +668,7 @@ export type TransactionCreateWithoutLoyaltyInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -678,7 +682,7 @@ export type TransactionUncheckedCreateWithoutLoyaltyInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -721,7 +725,7 @@ export type TransactionScalarWhereInput = {
   finalAmount?: Prisma.DecimalFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFilter<"Transaction"> | number
   paymentMethod?: Prisma.StringFilter<"Transaction"> | string
-  status?: Prisma.StringFilter<"Transaction"> | string
+  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
   loyaltyCardNumber?: Prisma.StringNullableFilter<"Transaction"> | string | null
   receiptNum?: Prisma.StringFilter<"Transaction"> | string
   incidentCount?: Prisma.IntFilter<"Transaction"> | number
@@ -735,7 +739,7 @@ export type TransactionCreateManyLoyaltyInput = {
   finalAmount: runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG: number
   paymentMethod: string
-  status?: string
+  status?: $Enums.TransactionStatus
   receiptNum: string
   incidentCount?: number
   createdAt?: Date | string
@@ -748,7 +752,7 @@ export type TransactionUpdateWithoutLoyaltyInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -762,7 +766,7 @@ export type TransactionUncheckedUpdateWithoutLoyaltyInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -776,7 +780,7 @@ export type TransactionUncheckedUpdateManyWithoutLoyaltyInput = {
   finalAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   totalWeightG?: Prisma.IntFieldUpdateOperationsInput | number
   paymentMethod?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
   receiptNum?: Prisma.StringFieldUpdateOperationsInput | string
   incidentCount?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -900,7 +904,7 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     finalAmount: runtime.Decimal
     totalWeightG: number
     paymentMethod: string
-    status: string
+    status: $Enums.TransactionStatus
     loyaltyCardNumber: string | null
     receiptNum: string
     incidentCount: number
@@ -1336,7 +1340,7 @@ export interface TransactionFieldRefs {
   readonly finalAmount: Prisma.FieldRef<"Transaction", 'Decimal'>
   readonly totalWeightG: Prisma.FieldRef<"Transaction", 'Int'>
   readonly paymentMethod: Prisma.FieldRef<"Transaction", 'String'>
-  readonly status: Prisma.FieldRef<"Transaction", 'String'>
+  readonly status: Prisma.FieldRef<"Transaction", 'TransactionStatus'>
   readonly loyaltyCardNumber: Prisma.FieldRef<"Transaction", 'String'>
   readonly receiptNum: Prisma.FieldRef<"Transaction", 'String'>
   readonly incidentCount: Prisma.FieldRef<"Transaction", 'Int'>

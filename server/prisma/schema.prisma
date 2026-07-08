@@ -72,7 +72,7 @@ model Transaction {
   finalAmount       Decimal           @db.Decimal(10, 2)
   totalWeightG      Int
   paymentMethod     String
-  status            TransactionStatus @default(FAILED)
+  status            TransactionStatus @default(PENDING)
   loyaltyCardNumber String?
   loyalty           LoyaltyCard?      @relation(fields: [loyaltyCardNumber], references: [cardNumber])
   receiptNum        String            @unique

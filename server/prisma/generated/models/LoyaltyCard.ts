@@ -42,7 +42,7 @@ export type LoyaltyCardMinAggregateOutputType = {
   phone: string | null
   name: string | null
   bonusBalance: number | null
-  level: string | null
+  level: $Enums.LoyaltyLevel | null
   discount: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -54,7 +54,7 @@ export type LoyaltyCardMaxAggregateOutputType = {
   phone: string | null
   name: string | null
   bonusBalance: number | null
-  level: string | null
+  level: $Enums.LoyaltyLevel | null
   discount: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -213,7 +213,7 @@ export type LoyaltyCardGroupByOutputType = {
   phone: string | null
   name: string | null
   bonusBalance: number
-  level: string
+  level: $Enums.LoyaltyLevel
   discount: runtime.Decimal
   createdAt: Date
   updatedAt: Date
@@ -248,7 +248,7 @@ export type LoyaltyCardWhereInput = {
   phone?: Prisma.StringNullableFilter<"LoyaltyCard"> | string | null
   name?: Prisma.StringNullableFilter<"LoyaltyCard"> | string | null
   bonusBalance?: Prisma.IntFilter<"LoyaltyCard"> | number
-  level?: Prisma.StringFilter<"LoyaltyCard"> | string
+  level?: Prisma.EnumLoyaltyLevelFilter<"LoyaltyCard"> | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFilter<"LoyaltyCard"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"LoyaltyCard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LoyaltyCard"> | Date | string
@@ -277,7 +277,7 @@ export type LoyaltyCardWhereUniqueInput = Prisma.AtLeast<{
   phone?: Prisma.StringNullableFilter<"LoyaltyCard"> | string | null
   name?: Prisma.StringNullableFilter<"LoyaltyCard"> | string | null
   bonusBalance?: Prisma.IntFilter<"LoyaltyCard"> | number
-  level?: Prisma.StringFilter<"LoyaltyCard"> | string
+  level?: Prisma.EnumLoyaltyLevelFilter<"LoyaltyCard"> | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFilter<"LoyaltyCard"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"LoyaltyCard"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"LoyaltyCard"> | Date | string
@@ -310,7 +310,7 @@ export type LoyaltyCardScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringNullableWithAggregatesFilter<"LoyaltyCard"> | string | null
   name?: Prisma.StringNullableWithAggregatesFilter<"LoyaltyCard"> | string | null
   bonusBalance?: Prisma.IntWithAggregatesFilter<"LoyaltyCard"> | number
-  level?: Prisma.StringWithAggregatesFilter<"LoyaltyCard"> | string
+  level?: Prisma.EnumLoyaltyLevelWithAggregatesFilter<"LoyaltyCard"> | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalWithAggregatesFilter<"LoyaltyCard"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"LoyaltyCard"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"LoyaltyCard"> | Date | string
@@ -322,7 +322,7 @@ export type LoyaltyCardCreateInput = {
   phone?: string | null
   name?: string | null
   bonusBalance?: number
-  level?: string
+  level?: $Enums.LoyaltyLevel
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -335,7 +335,7 @@ export type LoyaltyCardUncheckedCreateInput = {
   phone?: string | null
   name?: string | null
   bonusBalance?: number
-  level?: string
+  level?: $Enums.LoyaltyLevel
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -348,7 +348,7 @@ export type LoyaltyCardUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bonusBalance?: Prisma.IntFieldUpdateOperationsInput | number
-  level?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumLoyaltyLevelFieldUpdateOperationsInput | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -361,7 +361,7 @@ export type LoyaltyCardUncheckedUpdateInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bonusBalance?: Prisma.IntFieldUpdateOperationsInput | number
-  level?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumLoyaltyLevelFieldUpdateOperationsInput | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -374,7 +374,7 @@ export type LoyaltyCardCreateManyInput = {
   phone?: string | null
   name?: string | null
   bonusBalance?: number
-  level?: string
+  level?: $Enums.LoyaltyLevel
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -386,7 +386,7 @@ export type LoyaltyCardUpdateManyMutationInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bonusBalance?: Prisma.IntFieldUpdateOperationsInput | number
-  level?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumLoyaltyLevelFieldUpdateOperationsInput | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -398,7 +398,7 @@ export type LoyaltyCardUncheckedUpdateManyInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bonusBalance?: Prisma.IntFieldUpdateOperationsInput | number
-  level?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumLoyaltyLevelFieldUpdateOperationsInput | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -471,13 +471,17 @@ export type LoyaltyCardUpdateOneWithoutTransactionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LoyaltyCardUpdateToOneWithWhereWithoutTransactionsInput, Prisma.LoyaltyCardUpdateWithoutTransactionsInput>, Prisma.LoyaltyCardUncheckedUpdateWithoutTransactionsInput>
 }
 
+export type EnumLoyaltyLevelFieldUpdateOperationsInput = {
+  set?: $Enums.LoyaltyLevel
+}
+
 export type LoyaltyCardCreateWithoutTransactionsInput = {
   id?: string
   cardNumber: string
   phone?: string | null
   name?: string | null
   bonusBalance?: number
-  level?: string
+  level?: $Enums.LoyaltyLevel
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -489,7 +493,7 @@ export type LoyaltyCardUncheckedCreateWithoutTransactionsInput = {
   phone?: string | null
   name?: string | null
   bonusBalance?: number
-  level?: string
+  level?: $Enums.LoyaltyLevel
   discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -517,7 +521,7 @@ export type LoyaltyCardUpdateWithoutTransactionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bonusBalance?: Prisma.IntFieldUpdateOperationsInput | number
-  level?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumLoyaltyLevelFieldUpdateOperationsInput | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -529,7 +533,7 @@ export type LoyaltyCardUncheckedUpdateWithoutTransactionsInput = {
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bonusBalance?: Prisma.IntFieldUpdateOperationsInput | number
-  level?: Prisma.StringFieldUpdateOperationsInput | string
+  level?: Prisma.EnumLoyaltyLevelFieldUpdateOperationsInput | $Enums.LoyaltyLevel
   discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -635,7 +639,7 @@ export type $LoyaltyCardPayload<ExtArgs extends runtime.Types.Extensions.Interna
     phone: string | null
     name: string | null
     bonusBalance: number
-    level: string
+    level: $Enums.LoyaltyLevel
     discount: runtime.Decimal
     createdAt: Date
     updatedAt: Date
@@ -1068,7 +1072,7 @@ export interface LoyaltyCardFieldRefs {
   readonly phone: Prisma.FieldRef<"LoyaltyCard", 'String'>
   readonly name: Prisma.FieldRef<"LoyaltyCard", 'String'>
   readonly bonusBalance: Prisma.FieldRef<"LoyaltyCard", 'Int'>
-  readonly level: Prisma.FieldRef<"LoyaltyCard", 'String'>
+  readonly level: Prisma.FieldRef<"LoyaltyCard", 'LoyaltyLevel'>
   readonly discount: Prisma.FieldRef<"LoyaltyCard", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"LoyaltyCard", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"LoyaltyCard", 'DateTime'>

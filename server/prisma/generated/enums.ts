@@ -15,3 +15,21 @@ export const Unit = {
 } as const
 
 export type Unit = (typeof Unit)[keyof typeof Unit]
+
+
+export const TransactionStatus = {
+  COMPLETED: 'COMPLETED',
+  PENDING: 'PENDING',
+  FAILED: 'FAILED'
+} as const
+
+export type TransactionStatus = (typeof TransactionStatus)[keyof typeof TransactionStatus]
+
+
+export const LoyaltyLevel = {
+  BASIC: 'BASIC',
+  SILVER: 'SILVER',
+  GOLD: 'GOLD'
+} as const
+
+export type LoyaltyLevel = (typeof LoyaltyLevel)[keyof typeof LoyaltyLevel]
