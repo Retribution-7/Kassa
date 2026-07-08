@@ -8,6 +8,7 @@ import { Decimal } from "@prisma/client/runtime/client";
 import { TransactionStatus } from "../../prisma/generated/enums";
 import { LoyaltyService } from "../loyalty/loyalty.service";
 import { PrismaService } from "../prisma/prisma.service";
+import { UpdateBonusType } from "./../loyalty/schemas/bonus.schema";
 import { ReportQueryDto } from "./schemas/report.schema";
 import { TransactionCreateDto } from "./schemas/transaction.schema";
 
@@ -96,13 +97,12 @@ export class TransactionService {
       throw new BadRequestException("Сумма бонусов превышает сумму покупки");
 
     return this.prisma.$transaction(async (tx) => {
-      let newBalance = 0;
       if (card) {
-        newBalance = card.bonusBalance - dto.bonusSpend;
-        await tx.loyaltyCard.update({
-          where: { cardNumber: dto.loyaltyCardNumber },
-          data: { bonusBalance: newBalance },
-        });
+        await this.loyaltyService.adjustBonus(
+          card.cardNumber,
+          { type: UpdateBonusType.WRITEOFF, amount: dto.bonusSpend },
+          tx,
+        );
       }
 
       const transaction = await tx.transaction.create({
@@ -120,13 +120,12 @@ export class TransactionService {
         include: { items: true },
       });
 
-      let balance = new Decimal(0);
       if (card) {
-        balance = new Decimal(card.bonusBalance).add(finalAmount.div(50));
-        await tx.loyaltyCard.update({
-          where: { cardNumber: dto.loyaltyCardNumber },
-          data: { bonusBalance: Number(balance) },
-        });
+        await this.loyaltyService.adjustBonus(
+          card.cardNumber,
+          { type: UpdateBonusType.ACCRUAL, amount: Number(finalAmount) / 50 },
+          tx,
+        );
       }
 
       return transaction;
