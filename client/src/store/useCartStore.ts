@@ -1,0 +1,96 @@
+import { create } from "zustand";
+import type { CartItem, Product } from "../types";
+import { CartItemStatus } from "../types/cart";
+import { ProductUnit } from "../types/product";
+
+type CartStore = {
+  items: CartItem[];
+  loyaltyId: string | null;
+
+  addPending: (product: Product) => void;
+  confirmItem: (productId: string, actualWeight?: number) => void;
+  removeItem: (productId: string) => void;
+  clearCart: () => void;
+  applyLoyalty: (loyaltyId: string) => void;
+};
+
+export const useCartStore = create<CartStore>((set) => ({
+  items: [],
+  loyaltyId: null,
+
+  addPending: (product) => {
+    set((state) => {
+      const index = state.items.findIndex((item) => item.product.id === product.id);
+
+      const items = [...state.items];
+
+      if (index !== -1) {
+        items[index] = {
+          ...items[index],
+          quantity: items[index].quantity + 1,
+          expectedWeightGrams: items[index].expectedWeightGrams + product.weightGrams,
+        };
+      } else {
+        items.push({
+          product,
+          quantity: 1,
+          expectedWeightGrams: product.weightGrams,
+          status: CartItemStatus.PENDING,
+          addedAt: new Date(),
+        });
+      }
+
+      return { items };
+    });
+  },
+
+  confirmItem: (productId, actualWeight) => {
+    set((state) => ({
+      items: state.items.map((item) =>
+        item.product.id === productId
+          ? {
+              ...item,
+              status: CartItemStatus.CONFIRMED,
+              ...(actualWeight !== undefined && {
+                expectedWeightGrams: actualWeight,
+              }),
+            }
+          : item,
+      ),
+    }));
+  },
+
+  removeItem: (productId) => {
+    set((state) => ({
+      items: state.items.filter((item) => item.product.id !== productId),
+    }));
+  },
+
+  clearCart: () => {
+    set({
+      items: [],
+      loyaltyId: null,
+    });
+  },
+
+  applyLoyalty: (loyaltyId) => {
+    set({
+      loyaltyId,
+    });
+  },
+}));
+
+export const cartSelectors = {
+  items: (state: CartStore) => state.items,
+  loyaltyId: (state: CartStore) => state.loyaltyId,
+  expectedWeight: (state: CartStore) =>
+    state.items
+      .filter((i) => i.status === CartItemStatus.CONFIRMED)
+      .reduce((sum, i) => sum + i.expectedWeightGrams, 0),
+  totalSum: (state: CartStore) =>
+    state.items.reduce((sum, i) => {
+      if (i.product.unit === ProductUnit.KG)
+        return sum + Number(i.product.price) * (i.expectedWeightGrams / 1000);
+      else return sum + Number(i.product.price) * i.quantity;
+    }, 0),
+};
