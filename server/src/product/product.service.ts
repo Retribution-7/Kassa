@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
-import { ListProductsQueryDto } from "./schemas/product-pagination.schema";
 import { CreateProductDto, UpdateProductDto } from "./schemas/product.schema";
+import { ListProductsQueryDto } from "./schemas/product-pagination.schema";
 
 @Injectable()
 export class ProductService {

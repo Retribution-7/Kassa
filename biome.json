@@ -63,10 +63,7 @@
 
   "overrides": [
     {
-      "includes": [
-        "server/**/*.ts",
-        "hardware-bridge/**/*.ts"
-      ],
+      "includes": ["server/**/*.ts", "hardware-bridge/**/*.ts"],
 
       "javascript": {
         "parser": {
@@ -89,9 +86,7 @@
     },
 
     {
-      "includes": [
-        "client/**/*.{ts,tsx}"
-      ],
+      "includes": ["client/**/*.{ts,tsx}"],
 
       "linter": {
         "rules": {
@@ -103,9 +98,7 @@
     },
 
     {
-      "includes": [
-        "packages/**/*.{ts,tsx}"
-      ]
+      "includes": ["packages/**/*.{ts,tsx}"]
     }
   ]
 }

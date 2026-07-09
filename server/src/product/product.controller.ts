@@ -10,8 +10,8 @@ import {
   Query,
 } from "@nestjs/common";
 import { ProductService } from "./product.service";
-import { ListProductsQueryDto } from "./schemas/product-pagination.schema";
 import { CreateProductDto, UpdateProductDto } from "./schemas/product.schema";
+import { ListProductsQueryDto } from "./schemas/product-pagination.schema";
 
 @Controller("product")
 export class ProductController {
@@ -23,10 +23,7 @@ export class ProductController {
   }
 
   @Put(":id")
-  async update(
-    @Param("id", ParseUUIDPipe) id: string,
-    @Body() dto: UpdateProductDto,
-  ) {
+  async update(@Param("id", ParseUUIDPipe) id: string, @Body() dto: UpdateProductDto) {
     return this.productService.update(id, dto);
   }
 
