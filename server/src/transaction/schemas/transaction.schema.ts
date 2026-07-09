@@ -17,4 +17,6 @@ export const TransactionCreateSchema = z.object({
   bonusSpend: z.int().positive().default(0),
 });
 
-export class TransactionCreateDto extends createZodDto(TransactionCreateSchema) {}
+export class TransactionCreateDto extends createZodDto(
+  TransactionCreateSchema,
+) {}

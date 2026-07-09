@@ -1,6 +1,16 @@
-import { Body, Controller, Get, Param, ParseUUIDPipe, Post } from "@nestjs/common";
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseUUIDPipe,
+  Post,
+} from "@nestjs/common";
 import { IncidentService } from "./incident.service";
-import { CreateIncidentDto, ResolveIncidentDto } from "./schemas/incident.schema";
+import {
+  CreateIncidentDto,
+  ResolveIncidentDto,
+} from "./schemas/incident.schema";
 
 @Controller("incidents")
 export class IncidentController {
@@ -17,7 +27,10 @@ export class IncidentController {
   }
 
   @Post(":id/resolve")
-  async resolve(@Param("id", ParseUUIDPipe) id: string, @Body() dto: ResolveIncidentDto) {
+  async resolve(
+    @Param("id", ParseUUIDPipe) id: string,
+    @Body() dto: ResolveIncidentDto,
+  ) {
     return this.incidentService.resolve(id, dto);
   }
 }

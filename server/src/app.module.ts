@@ -8,7 +8,13 @@ import { ProductModule } from "./product/product.module";
 import { TransactionModule } from "./transaction/transaction.module";
 
 @Module({
-  imports: [ProductModule, CategoryModule, TransactionModule, LoyaltyModule, IncidentModule],
+  imports: [
+    ProductModule,
+    CategoryModule,
+    TransactionModule,
+    LoyaltyModule,
+    IncidentModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

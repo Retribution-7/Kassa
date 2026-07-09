@@ -18,7 +18,8 @@ export class LoyaltyService {
     const existing = await this.prisma.loyaltyCard.findUnique({
       where: { cardNumber: dto.cardNumber },
     });
-    if (existing) throw new ConflictException("Карта с таким номером существует");
+    if (existing)
+      throw new ConflictException("Карта с таким номером существует");
 
     return this.prisma.loyaltyCard.create({
       data: {
@@ -52,7 +53,8 @@ export class LoyaltyService {
       card.bonusBalance -= dto.amount;
     }
 
-    if (card.bonusBalance < 0) throw new BadRequestException("Недостаточно баллов");
+    if (card.bonusBalance < 0)
+      throw new BadRequestException("Недостаточно баллов");
 
     return service.loyaltyCard.update({
       where: { cardNumber },

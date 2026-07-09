@@ -25,7 +25,8 @@ const getDiff = (state: WeightControlStore, expected: number) =>
   Math.abs(state.currentWeight - expected);
 
 export const weightControlSelector = {
-  diff: (expected: number) => (state: WeightControlStore) => getDiff(state, expected),
+  diff: (expected: number) => (state: WeightControlStore) =>
+    getDiff(state, expected),
 
   isWeightReady: (expected: number) => (state: WeightControlStore) =>
     state.isStable && getDiff(state, expected) <= state.tolerance,

@@ -20,7 +20,9 @@ export const useCartStore = create<CartStore>((set) => ({
 
   addPending: (product) => {
     set((state) => {
-      const index = state.items.findIndex((item) => item.product.id === product.id);
+      const index = state.items.findIndex(
+        (item) => item.product.id === product.id,
+      );
 
       const items = [...state.items];
 
@@ -28,7 +30,8 @@ export const useCartStore = create<CartStore>((set) => ({
         items[index] = {
           ...items[index],
           quantity: items[index].quantity + 1,
-          expectedWeightGrams: items[index].expectedWeightGrams + product.weightGrams,
+          expectedWeightGrams:
+            items[index].expectedWeightGrams + product.weightGrams,
         };
       } else {
         items.push({

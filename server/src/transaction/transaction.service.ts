@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { LoyaltyCard, Product } from "@prisma/client";
 import { Decimal } from "@prisma/client/runtime/client";
 import { TransactionStatus } from "../../prisma/generated/enums";
@@ -15,7 +19,10 @@ export class TransactionService {
     private readonly loyaltyService: LoyaltyService,
   ) {}
 
-  private calculateTotals(items: { productId: string; quantity: Decimal }[], products: Product[]) {
+  private calculateTotals(
+    items: { productId: string; quantity: Decimal }[],
+    products: Product[],
+  ) {
     let totalAmount = new Decimal(0);
     let totalWeightG = 0;
 
@@ -53,11 +60,16 @@ export class TransactionService {
 
     for (const item of dto.items) {
       const product = products.find((p) => p.id === item.productId);
-      if (!product) throw new NotFoundException(`Товар ${item.productId} не найден`);
-      if (!product.inStock) throw new BadRequestException(`Товар ${product.name} отсутствует`);
+      if (!product)
+        throw new NotFoundException(`Товар ${item.productId} не найден`);
+      if (!product.inStock)
+        throw new BadRequestException(`Товар ${product.name} отсутствует`);
     }
 
-    const { itemsData, totalAmount, totalWeightG } = this.calculateTotals(dto.items, products);
+    const { itemsData, totalAmount, totalWeightG } = this.calculateTotals(
+      dto.items,
+      products,
+    );
 
     let discount = new Decimal(0);
     let card: LoyaltyCard | null = null;

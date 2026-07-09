@@ -23,7 +23,10 @@ export class ProductController {
   }
 
   @Put(":id")
-  async update(@Param("id", ParseUUIDPipe) id: string, @Body() dto: UpdateProductDto) {
+  async update(
+    @Param("id", ParseUUIDPipe) id: string,
+    @Body() dto: UpdateProductDto,
+  ) {
     return this.productService.update(id, dto);
   }
 

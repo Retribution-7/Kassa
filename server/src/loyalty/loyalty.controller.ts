@@ -8,7 +8,10 @@ export class LoyaltyController {
   constructor(private readonly loyaltyService: LoyaltyService) {}
 
   @Post(":cardNumber/bonus")
-  async adjustBonus(@Param("cardNumber") cardNumber: string, @Body() dto: UpdateBonusDto) {
+  async adjustBonus(
+    @Param("cardNumber") cardNumber: string,
+    @Body() dto: UpdateBonusDto,
+  ) {
     return this.loyaltyService.adjustBonus(cardNumber, dto);
   }
 
