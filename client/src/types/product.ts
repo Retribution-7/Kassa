@@ -1,9 +1,14 @@
+export enum ProductUnit {
+  PCS = "PCS",
+  KG = "KG",
+}
+
 export type Product = {
   id: string;
   barcode: string;
   name: string;
   price: string;
-  unit: "PCS" | "KG";
+  unit: ProductUnit;
   weightGrams: number;
   categoryId: string;
   imageUrl: string | null;

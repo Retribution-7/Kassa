@@ -4,5 +4,11 @@ export type CartItem = {
   product: Product;
   quantity: number;
   expectedWeightGrams: number;
-  addedAt: number;
+  status: CartItemStatus;
+  addedAt: Date;
 };
+
+export enum CartItemStatus {
+  PENDING = "PENDING",
+  CONFIRMED = "CONFIRMED",
+}
