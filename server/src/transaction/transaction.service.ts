@@ -3,9 +3,8 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { LoyaltyCard, Product } from "@prisma/client";
+import { LoyaltyCard, Product, TransactionStatus } from "@prisma/client";
 import { Decimal } from "@prisma/client/runtime/client";
-import { TransactionStatus } from "../../prisma/generated/enums";
 import { LoyaltyService } from "../loyalty/loyalty.service";
 import { UpdateBonusType } from "./../loyalty/schemas/bonus.schema";
 import { PrismaService } from "../prisma/prisma.service";

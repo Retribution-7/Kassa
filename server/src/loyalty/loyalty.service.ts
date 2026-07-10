@@ -5,7 +5,6 @@ import {
   NotFoundException,
 } from "@nestjs/common";
 import { Prisma, PrismaClient } from "@prisma/client";
-import { DefaultArgs } from "@prisma/client/runtime/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { UpdateBonusDto, UpdateBonusType } from "./schemas/bonus.schema";
 import { LoyaltyCreateDto } from "./schemas/loyalty.schema";
@@ -36,7 +35,7 @@ export class LoyaltyService {
     cardNumber: string,
     dto: UpdateBonusDto,
     tx?: Omit<
-      PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+      PrismaClient,
       "$connect" | "$disconnect" | "$on" | "$use" | "$extends"
     >,
   ) {
