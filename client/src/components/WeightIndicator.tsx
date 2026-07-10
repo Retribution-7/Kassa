@@ -1,12 +1,15 @@
+import type { WeightCheckStatus } from "../hooks/useWeightCheck";
+
 type Props = {
   expected: number;
   actual: number;
   stable: boolean;
+  status?: WeightCheckStatus;
 };
 
-export function WeightIndicator({ expected, actual, stable }: Props) {
+export function WeightIndicator({ expected, actual, stable, status }: Props) {
   const diff = Math.abs(expected - actual);
-  const isOk = diff <= 20;
+  const isOk = status ? status === "ok" : diff <= 20;
 
   return (
     <div className="flex flex-col items-center gap-3 p-4 rounded-xl bg-gray-50">
