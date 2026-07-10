@@ -1,5 +1,3 @@
-import type { WeightIncident } from "./incident";
-
 export type LockReason =
   | "WEIGHT_MISMATCH"
   | "ITEM_NOT_PLACED"
