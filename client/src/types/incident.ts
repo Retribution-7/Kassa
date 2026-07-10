@@ -1,6 +1,8 @@
+import type { LockReason } from "./lock";
+
 export type WeightIncident = {
   id: string;
-  reason: "WEIGHT_MISMATCH" | "ITEM_NOT_PLACED" | "ITEM_WEIGHT_MISMATCH";
+  reason: LockReason;
   expectedWeight: number;
   actualWeight: number;
   resolution: string | null;
