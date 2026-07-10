@@ -17,9 +17,7 @@ export function DevWeightPanel() {
 
   return (
     <div className="fixed bottom-4 right-4 bg-white border border-gray-300 rounded-xl shadow-lg p-4 flex flex-col gap-3 z-50">
-      <div className="text-xs font-semibold text-gray-500 uppercase">
-        Dev: Весы (эмуляция)
-      </div>
+      <div className="text-xs font-semibold text-gray-500 uppercase">Весы</div>
 
       <div className="flex items-center gap-2">
         <button

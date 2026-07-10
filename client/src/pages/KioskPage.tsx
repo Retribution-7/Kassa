@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { CartItemRow } from "../components/CartItem";
 import { DevWeightPanel } from "../components/DevWeightPanel";
 import { WeightIndicator } from "../components/WeightIndicator";
+import { useWeightCheck } from "../hooks/useWeightCheck";
 import { api } from "../services/api";
 import { cartSelectors, useCartStore } from "../store/useCartStore";
 import { useWeightControlStore } from "../store/useWeightControlStore";
@@ -12,13 +13,13 @@ export function KioskPage() {
 
   const items = useCartStore(cartSelectors.items);
   const totalSum = useCartStore(cartSelectors.totalSum);
-  const expectedWeight = useCartStore(cartSelectors.expectedWeight);
   const addPending = useCartStore((s) => s.addPending);
   const removeItem = useCartStore((s) => s.removeItem);
   const confirmItem = useCartStore((s) => s.confirmItem);
   const clearCart = useCartStore((s) => s.clearCart);
   const hasConfirmedItems = items.some((i) => i.status === "CONFIRMED");
 
+  const { expectedWeight, status } = useWeightCheck();
   const currentWeight = useWeightControlStore((s) => s.currentWeight);
   const isStable = useWeightControlStore((s) => s.isStable);
 
@@ -133,6 +134,7 @@ export function KioskPage() {
           expected={expectedWeight}
           actual={currentWeight}
           stable={isStable}
+          status={status}
         />
       </div>
 
