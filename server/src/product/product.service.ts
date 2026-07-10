@@ -1,4 +1,8 @@
-import { Injectable } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { Prisma } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { CreateProductDto, UpdateProductDto } from "./schemas/product.schema";
@@ -8,6 +12,13 @@ import { ListProductsQueryDto } from "./schemas/product-pagination.schema";
 export class ProductService {
   constructor(private readonly prisma: PrismaService) {}
   async create(dto: CreateProductDto) {
+    const product = await this.prisma.product.findFirst({
+      where: { barcode: dto.barcode },
+    });
+    if (!product)
+      throw new BadRequestException(
+        "Продукт с таким штрих-кодом уже существует",
+      );
     return this.prisma.product.create({
       data: {
         barcode: dto.barcode,
@@ -51,11 +62,16 @@ export class ProductService {
   }
 
   async findById(id: string) {
-    return this.prisma.product.findFirst({ where: { id } });
+    const product = await this.prisma.product.findFirst({ where: { id } });
+    if (!product) throw new NotFoundException("Продукт с таким id не найден");
+    return product;
   }
 
   async findByBarcode(barcode: string) {
-    return this.prisma.product.findFirst({ where: { barcode } });
+    const product = await this.prisma.product.findFirst({ where: { barcode } });
+    if (!product)
+      throw new NotFoundException("Продукт с таким штрих-кодом не найден");
+    return product;
   }
 
   async findByName(q: string) {
@@ -71,6 +87,8 @@ export class ProductService {
   }
 
   async update(id: string, dto: UpdateProductDto) {
+    const product = await this.prisma.product.findFirst({ where: { id } });
+    if (!product) throw new NotFoundException("Продукт с таким id не найден");
     return this.prisma.product.update({
       data: {
         barcode: dto.barcode,
@@ -89,6 +107,8 @@ export class ProductService {
   }
 
   async deleteById(id: string) {
+    const product = await this.prisma.product.findFirst({ where: { id } });
+    if (!product) throw new NotFoundException("Продукт с таким id не найден");
     return this.prisma.product.delete({ where: { id } });
   }
 }
