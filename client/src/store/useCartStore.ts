@@ -96,4 +96,8 @@ export const cartSelectors = {
         return sum + Number(i.product.price) * (i.expectedWeightGrams / 1000);
       else return sum + Number(i.product.price) * i.quantity;
     }, 0),
+  hasPendingItems: (state: CartStore) =>
+    state.items.some((i) => i.status === CartItemStatus.PENDING),
+  hasConfirmedItems: (state: CartStore) =>
+    state.items.some((i) => i.status === CartItemStatus.CONFIRMED),
 };

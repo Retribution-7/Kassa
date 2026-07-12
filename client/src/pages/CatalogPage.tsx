@@ -10,7 +10,6 @@ import type { Category } from "../types";
 export function CatalogPage() {
   const navigate = useNavigate();
   const addPending = useCartStore((s) => s.addPending);
-  const confirmItem = useCartStore((s) => s.confirmItem);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState<
@@ -29,7 +28,6 @@ export function CatalogPage() {
 
   const handleProductSelect = (product: (typeof products)[0]) => {
     addPending(product);
-    confirmItem(product.id);
     navigate("/kiosk");
   };
 

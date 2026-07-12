@@ -15,9 +15,9 @@ export class PrismaService
     super({ adapter });
   }
   async onModuleDestroy() {
-    return this.$disconnect;
+    return this.$disconnect();
   }
   async onModuleInit() {
-    return this.$connect;
+    return this.$connect();
   }
 }

@@ -5,6 +5,7 @@ import {
   useWeightControlStore,
   weightControlSelector,
 } from "../store/useWeightControlStore";
+import { CartItemStatus } from "../types/cart";
 
 export type WeightCheckStatus = "ok" | "mismatch" | "waiting";
 
@@ -14,12 +15,24 @@ export function useWeightCheck() {
   const status = useWeightControlStore(
     weightControlSelector.status(expectedWeight),
   );
+  const tolerance = useWeightControlStore((s) => s.tolerance);
+  const items = useCartStore(cartSelectors.items);
+  const hasPendingItems = useCartStore(cartSelectors.hasPendingItems);
+  const confirmItem = useCartStore((s) => s.confirmItem);
   const isLocked = useLockStateStore((s) => s.isLocked);
 
   const setLock = useLockStateStore((s) => s.setLock);
   const prevStatusRef = useRef<WeightCheckStatus>(status);
 
   useEffect(() => {
+    if (hasPendingItems) {
+      const weightDelta = actualWeight - expectedWeight;
+      const pendingItem = items.find(
+        (i) => i.status === CartItemStatus.PENDING,
+      );
+      if (Math.abs(weightDelta - pendingItem!.expectedWeightGrams) <= tolerance)
+        confirmItem(pendingItem!.product.id);
+    }
     if (
       status === "mismatch" &&
       prevStatusRef.current !== "mismatch" &&
@@ -40,7 +53,17 @@ export function useWeightCheck() {
       });
     }
     prevStatusRef.current = status;
-  }, [status, isLocked, expectedWeight, actualWeight, setLock]);
+  }, [
+    hasPendingItems,
+    items,
+    status,
+    isLocked,
+    expectedWeight,
+    actualWeight,
+    setLock,
+    confirmItem,
+    tolerance,
+  ]);
 
   return {
     expectedWeight,

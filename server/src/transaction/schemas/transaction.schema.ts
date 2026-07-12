@@ -14,7 +14,7 @@ export const TransactionCreateSchema = z.object({
   paymentMethod: z.string(),
   loyaltyCardNumber: z.string().optional(),
   items: z.array(TransactionItemCreateSchema).min(1),
-  bonusSpend: z.int().positive().default(0),
+  bonusSpend: z.int().min(0).default(0),
 });
 
 export class TransactionCreateDto extends createZodDto(

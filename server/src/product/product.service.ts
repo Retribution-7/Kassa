@@ -15,7 +15,7 @@ export class ProductService {
     const product = await this.prisma.product.findFirst({
       where: { barcode: dto.barcode },
     });
-    if (!product)
+    if (product)
       throw new BadRequestException(
         "Продукт с таким штрих-кодом уже существует",
       );

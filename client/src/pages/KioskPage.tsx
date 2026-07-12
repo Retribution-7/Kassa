@@ -17,7 +17,8 @@ export function KioskPage() {
   const removeItem = useCartStore((s) => s.removeItem);
   const confirmItem = useCartStore((s) => s.confirmItem);
   const clearCart = useCartStore((s) => s.clearCart);
-  const hasConfirmedItems = items.some((i) => i.status === "CONFIRMED");
+  const hasConfirmedItems = useCartStore(cartSelectors.hasConfirmedItems);
+  const hasPendingItems = useCartStore(cartSelectors.hasPendingItems);
 
   const { expectedWeight, status } = useWeightCheck();
   const currentWeight = useWeightControlStore((s) => s.currentWeight);
@@ -31,10 +32,13 @@ export function KioskPage() {
     if (!barcode.trim()) return;
 
     try {
+      if (hasPendingItems) {
+        setError("Положите предыдущий товар на весы");
+        return;
+      }
       setError(null);
       const { data } = await api.get(`/product/barcode/${barcode}`);
       addPending(data);
-      confirmItem(data.id);
       setMessage(`Положите "${data.name}" на весы`);
       setBarcode("");
     } catch {
