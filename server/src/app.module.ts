@@ -4,6 +4,7 @@ import { APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
 import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
+import { AuthModule } from "./auth/auth.module";
 import { CategoryModule } from "./category/category.module";
 import { IncidentModule } from "./incident/incident.module";
 import { LoyaltyModule } from "./loyalty/loyalty.module";
@@ -12,6 +13,7 @@ import { TransactionModule } from "./transaction/transaction.module";
 
 @Module({
   imports: [
+    AuthModule,
     ProductModule,
     CategoryModule,
     TransactionModule,
