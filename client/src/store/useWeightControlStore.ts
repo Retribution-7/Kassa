@@ -12,7 +12,7 @@ export type WeightStatus = "ok" | "mismatch" | "waiting";
 export const useWeightControlStore = create<WeightControlStore>((set) => ({
   currentWeight: 0,
   isStable: false,
-  tolerance: 20,
+  tolerance: Number(import.meta.env.VITE_WEIGHT_TOLERANCE_GRAMS) || 20,
   updateWeight: (weight, stable) => {
     set({
       currentWeight: weight,
