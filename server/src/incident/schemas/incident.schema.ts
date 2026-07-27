@@ -47,7 +47,6 @@ export const CreateIncidentSchema = z.object({
 
 export const ResolveIncidentSchema = z.object({
   resolution: z.enum(IncidentResolution),
-  resolvedById: z.uuid(),
 });
 
 export class CreateIncidentDto extends createZodDto(CreateIncidentSchema) {}

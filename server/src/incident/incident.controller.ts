@@ -5,7 +5,10 @@ import {
   Param,
   ParseUUIDPipe,
   Post,
+  Req,
+  UseGuards,
 } from "@nestjs/common";
+import { AuthGuard } from "@nestjs/passport";
 import { IncidentService } from "./incident.service";
 import {
   CreateIncidentDto,
@@ -26,11 +29,14 @@ export class IncidentController {
     return this.incidentService.findAll();
   }
 
+  @UseGuards(AuthGuard("jwt"))
   @Post(":id/resolve")
   async resolve(
     @Param("id", ParseUUIDPipe) id: string,
     @Body() dto: ResolveIncidentDto,
+    @Req() req,
   ) {
-    return this.incidentService.resolve(id, dto);
+    const adminId = req.user.sub;
+    return this.incidentService.resolve(id, dto, adminId);
   }
 }

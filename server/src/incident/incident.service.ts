@@ -36,7 +36,7 @@ export class IncidentService {
     });
   }
 
-  async resolve(id: string, dto: ResolveIncidentDto) {
+  async resolve(id: string, dto: ResolveIncidentDto, adminId: string) {
     const incident = await this.prisma.weightIncident.findUnique({
       where: { id },
     });
@@ -50,18 +50,18 @@ export class IncidentService {
     }
 
     const admin = await this.prisma.admin.findUnique({
-      where: { id: dto.resolvedById },
+      where: { id: adminId },
     });
 
     if (!admin) {
-      throw new NotFoundException(`Admin ${dto.resolvedById} not found`);
+      throw new NotFoundException(`Admin ${adminId} not found`);
     }
 
     return this.prisma.weightIncident.update({
       where: { id },
       data: {
         resolution: dto.resolution,
-        resolvedById: dto.resolvedById,
+        resolvedById: adminId,
         resolvedAt: new Date(),
       },
     });
