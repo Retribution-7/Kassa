@@ -39,22 +39,12 @@ export class AuthService {
   }
 
   async verifyQR(dto: VerifyQrDto) {
-    let payload: { sub: string; qr?: boolean };
-    try {
-      payload = this.jwtService.verify(dto.token);
-    } catch {
-      throw new UnauthorizedException("Неверный или просроченный QR-токен");
-    }
-
-    if (!payload.qr) {
-      throw new UnauthorizedException("Токен не является QR-токеном");
-    }
-
-    const admin = await this.prisma.admin.findUnique({
-      where: { id: payload.sub },
+    const admin = await this.prisma.admin.findFirst({
+      where: { qrSecret: dto.token },
     });
+
     if (!admin) {
-      throw new UnauthorizedException("Администратор не найден");
+      throw new UnauthorizedException("Неизвестный QR-код");
     }
 
     const access_token = this.jwtService.sign(

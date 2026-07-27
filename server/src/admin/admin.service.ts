@@ -6,6 +6,7 @@ import {
 import { ConfigService } from "@nestjs/config";
 import bcrypt from "bcryptjs";
 import { randomUUID } from "crypto";
+import QRCode from "qrcode";
 import { PrismaService } from "../prisma/prisma.service";
 import { CreateAdminDto, UpdateAdminDto } from "./schemas/admin.schema";
 
@@ -44,7 +45,6 @@ export class AdminService {
         login: true,
         name: true,
         role: true,
-        qrSecret: true,
         createdAt: true,
       },
     });
@@ -70,7 +70,6 @@ export class AdminService {
         login: true,
         name: true,
         role: true,
-        qrSecret: true,
         createdAt: true,
       },
     });
@@ -102,7 +101,6 @@ export class AdminService {
         login: true,
         name: true,
         role: true,
-        qrSecret: true,
         createdAt: true,
       },
     });
@@ -119,14 +117,26 @@ export class AdminService {
         login: true,
         name: true,
         role: true,
-        qrSecret: true,
         createdAt: true,
       },
     });
+  }
+
+  async generateQRImage(id: string) {
+    const admin = await this.prisma.admin.findUnique({
+      where: { id },
+      select: { id: true, qrSecret: true },
+    });
+    if (!admin) throw new NotFoundException("Администратор не найден");
+
+    const qrImage = await QRCode.toDataURL(admin.qrSecret);
+    return { qrImage };
   }
 
   private async hashPassword(password: string): Promise<string> {
     const saltRounds = Number(this.config.getOrThrow<string>("SALT_ROUNDS"));
     return await bcrypt.hash(password, saltRounds);
   }
+
+  generateQR(adminId: string) {}
 }

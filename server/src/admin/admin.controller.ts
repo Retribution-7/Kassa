@@ -35,6 +35,11 @@ export class AdminController {
     return this.adminService.findOne(id);
   }
 
+  @Get(":id/qr")
+  async generateQR(@Param("id") id: string) {
+    return this.adminService.generateQRImage(id);
+  }
+
   @Put(":id")
   update(@Param("id") id: string, @Body() dto: UpdateAdminDto) {
     return this.adminService.update(id, dto);
