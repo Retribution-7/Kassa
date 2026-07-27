@@ -1,12 +1,16 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { api } from "../services/api";
+import { authSelectors, useAuthStore } from "../store/useAuthStore";
 import { useCartStore } from "../store/useCartStore";
 import { useLockStateStore } from "../store/useLockStateStore";
 import { useWeightControlStore } from "../store/useWeightControlStore";
 
 export function LockoutPage() {
   const navigate = useNavigate();
+
+  const setAuth = useAuthStore((s) => s.setAuth);
+  const isAuthenticated = useAuthStore(authSelectors.isAuthenticated);
 
   const incident = useLockStateStore((s) => s.incident);
   const clearLock = useLockStateStore((s) => s.clearLock);
@@ -20,7 +24,6 @@ export function LockoutPage() {
   const items = useCartStore((s) => s.items);
 
   const [qrToken, setQrToken] = useState("");
-  const [authenticated, setAuthenticated] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [resolved, setResolved] = useState(false);
@@ -30,8 +33,8 @@ export function LockoutPage() {
     setAuthError(null);
 
     try {
-      await api.post("/admin/verify-qr", { token: qrToken });
-      setAuthenticated(true);
+      const { data } = await api.post("/auth/verify-qr", { token: qrToken });
+      setAuth(data.access_token, data.admin);
     } catch {
       setAuthError("Неверный QR-код. Попробуйте ещё раз.");
     }
@@ -47,13 +50,13 @@ export function LockoutPage() {
         resolvedById: "admin",
       });
 
-      if (resolution === "confirm_weight") {
+      if (resolution === "confirm") {
         confirmItem(items[items.length - 1]?.product.id, currentWeight);
         resetWeight(currentWeight, true);
       } else if (resolution === "remove_item") {
         const lastItem = items[items.length - 1];
         if (lastItem) removeItem(lastItem.product.id);
-      } else if (resolution === "clear_cart") {
+      } else if (resolution === "clear") {
         clearCart();
         resetWeight(0, true);
       }
@@ -61,7 +64,7 @@ export function LockoutPage() {
       clearLock();
       setResolved(true);
 
-      if (resolution === "clear_cart") {
+      if (resolution === "clear") {
         navigate("/");
       } else {
         navigate("/kiosk");
@@ -112,7 +115,7 @@ export function LockoutPage() {
         )}
 
         {/* QR-авторизация или действия */}
-        {!authenticated ? (
+        {!isAuthenticated ? (
           <div className="bg-white rounded-xl p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">
               Покажите QR-код администратора
@@ -149,7 +152,7 @@ export function LockoutPage() {
             <div className="space-y-3">
               <button
                 type="button"
-                onClick={() => handleResolve("confirm_weight")}
+                onClick={() => handleResolve("confirm")}
                 className="w-full py-3 bg-green-500 text-white font-medium rounded-lg hover:bg-green-600 text-left px-4"
               >
                 ✓ Подтвердить вес — вес корректен
@@ -165,7 +168,7 @@ export function LockoutPage() {
 
               <button
                 type="button"
-                onClick={() => handleResolve("clear_cart")}
+                onClick={() => handleResolve("clear")}
                 className="w-full py-3 bg-red-500 text-white font-medium rounded-lg hover:bg-red-600 text-left px-4"
               >
                 🗑 Очистить корзину
