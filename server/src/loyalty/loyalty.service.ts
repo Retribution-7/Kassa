@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import { Prisma, PrismaClient } from "@prisma/client";
+import { LoyaltyLevel, PrismaClient } from "@prisma/client";
 import { PrismaService } from "../prisma/prisma.service";
 import { UpdateBonusDto, UpdateBonusType } from "./schemas/bonus.schema";
 import { LoyaltyCreateDto } from "./schemas/loyalty.schema";
@@ -57,7 +57,44 @@ export class LoyaltyService {
 
     return service.loyaltyCard.update({
       where: { cardNumber },
-      data: { bonusBalance: card.bonusBalance },
+      data: {
+        bonusBalance: card.bonusBalance,
+        ...(dto.type === UpdateBonusType.ACCRUAL && {
+          totalEarned: { increment: dto.amount },
+        }),
+      },
+    });
+  }
+
+  async rercalculateLevel(cardNumber: string) {
+    const card = await this.prisma.loyaltyCard.findFirst({
+      where: { cardNumber },
+    });
+
+    if (!card)
+      throw new NotFoundException("Карты с таким номером не существует");
+
+    let newLevel: LoyaltyLevel;
+    let newDiscount: number;
+
+    if (card.totalEarned >= 5000) {
+      newLevel = "GOLD";
+      newDiscount = 5;
+    } else if (card.totalEarned >= 2000) {
+      newLevel = "SILVER";
+      newDiscount = 3;
+    } else {
+      newLevel = "BASIC";
+      newDiscount = 0;
+    }
+
+    if (card.level === newLevel) {
+      return card;
+    }
+
+    return this.prisma.loyaltyCard.update({
+      where: { cardNumber },
+      data: { level: newLevel, discount: newDiscount },
     });
   }
 }

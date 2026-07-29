@@ -10,6 +10,7 @@ export type LoyaltyCard = {
   phone: string | null;
   name: string | null;
   bonusBalance: number;
+  totalEarned: number;
   level: LoyaltyCardLevel;
   discount: string;
   createdAt: string;

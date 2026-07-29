@@ -97,6 +97,7 @@ model LoyaltyCard {
   phone        String?
   name         String?
   bonusBalance Int           @default(0)
+  totalEarned  Int           @default(0)
   level        LoyaltyLevel  @default(BASIC)
   discount     Decimal       @default(0) @db.Decimal(5, 2)
   transactions Transaction[]
