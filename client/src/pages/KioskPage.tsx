@@ -14,8 +14,6 @@ export function KioskPage() {
   const items = useCartStore(cartSelectors.items);
   const totalSum = useCartStore(cartSelectors.totalSum);
   const addPending = useCartStore((s) => s.addPending);
-  const removeItem = useCartStore((s) => s.removeItem);
-  const confirmItem = useCartStore((s) => s.confirmItem);
   const clearCart = useCartStore((s) => s.clearCart);
   const hasConfirmedItems = useCartStore(cartSelectors.hasConfirmedItems);
   const hasPendingItems = useCartStore(cartSelectors.hasPendingItems);
@@ -96,12 +94,7 @@ export function KioskPage() {
             <p className="text-center text-gray-400 py-12">Корзина пуста</p>
           ) : (
             items.map((item) => (
-              <CartItemRow
-                key={item.product.id}
-                item={item}
-                onRemove={removeItem}
-                onConfirm={confirmItem}
-              />
+              <CartItemRow key={item.product.id} item={item} />
             ))
           )}
         </div>
