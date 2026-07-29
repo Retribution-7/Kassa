@@ -1,14 +1,17 @@
+import { PrismaPg } from "@prisma/adapter-pg";
 import { LoyaltyLevel, PrismaClient, Unit } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import "dotenv/config";
+import { randomUUID } from "node:crypto";
 
-const prisma = new PrismaClient({
-  datasourceUrl: process.env.DATABASE_URL,
-});
+const url = process.env.DATABASE_URL;
+const adapter = new PrismaPg({ connectionString: url });
+const prisma = new PrismaClient({ adapter });
 
 async function main() {
   console.log("Seeding database...");
 
-  // Clear existing data
+  // Очищаем таблицы в правильном порядке (с учётом FK)
   await prisma.transactionItem.deleteMany();
   await prisma.transaction.deleteMany();
   await prisma.weightIncident.deleteMany();
@@ -17,502 +20,460 @@ async function main() {
   await prisma.loyaltyCard.deleteMany();
   await prisma.admin.deleteMany();
 
-  // Categories
-  const categories = await Promise.all([
-    prisma.category.create({ data: { name: "Продукты", icon: "🍞" } }),
-    prisma.category.create({ data: { name: "Напитки", icon: "🥤" } }),
-    prisma.category.create({ data: { name: "Молочные", icon: "🥛" } }),
-    prisma.category.create({ data: { name: "Мясо", icon: "🥩" } }),
-    prisma.category.create({ data: { name: "Овощи и фрукты", icon: "🍎" } }),
-    prisma.category.create({ data: { name: "Бакалея", icon: "🍝" } }),
-    prisma.category.create({ data: { name: "Кондитерские", icon: "🍬" } }),
-    prisma.category.create({ data: { name: "Заморозка", icon: "🧊" } }),
-    prisma.category.create({ data: { name: "Хлеб", icon: "🥖" } }),
-    prisma.category.create({
-      data: { name: "Алкоголь", icon: "🍷", parentId: undefined },
+  // ═══════════════════════════════════════════
+  // АДМИНЫ
+  // ═══════════════════════════════════════════
+  const admins = await Promise.all([
+    prisma.admin.create({
+      data: {
+        login: "superadmin",
+        passwordHash: await bcrypt.hash("super123", 12),
+        name: "Суперадмин",
+        role: "superadmin",
+        qrSecret: randomUUID(),
+      },
+    }),
+    prisma.admin.create({
+      data: {
+        login: "admin",
+        passwordHash: await bcrypt.hash("admin123", 12),
+        name: "Администратор",
+        role: "admin",
+        qrSecret: randomUUID(),
+      },
     }),
   ]);
+  console.log(`Created ${admins.length} admins`);
 
-  const [
-    catFood,
-    catDrinks,
+  // ═══════════════════════════════════════════
+  // КАТЕГОРИИ
+  // ═══════════════════════════════════════════
+  const catDairy = await prisma.category.create({
+    data: { name: "Молочные", icon: "🥛" },
+  });
+  const catBread = await prisma.category.create({
+    data: { name: "Хлеб", icon: "🥖" },
+  });
+  const catMeat = await prisma.category.create({
+    data: { name: "Мясо", icon: "🥩" },
+  });
+  const catVeg = await prisma.category.create({
+    data: { name: "Овощи и фрукты", icon: "🍎" },
+  });
+  const catDrinks = await prisma.category.create({
+    data: { name: "Напитки", icon: "🥤" },
+  });
+  const catBakery = await prisma.category.create({
+    data: { name: "Бакалея", icon: "🍝" },
+  });
+  const catSweets = await prisma.category.create({
+    data: { name: "Кондитерские", icon: "🍬" },
+  });
+  const catFrozen = await prisma.category.create({
+    data: { name: "Заморозка", icon: "🧊" },
+  });
+
+  // Подкатегории
+  await prisma.category.create({
+    data: { name: "Соки", icon: "🧃", parentId: catDrinks.id },
+  });
+  await prisma.category.create({
+    data: { name: "Сыры", icon: "🧀", parentId: catDairy.id },
+  });
+  await prisma.category.create({
+    data: { name: "Колбасы", icon: "🌭", parentId: catMeat.id },
+  });
+
+  const categories = [
     catDairy,
+    catBread,
     catMeat,
     catVeg,
+    catDrinks,
     catBakery,
     catSweets,
     catFrozen,
-    catBread,
-    catAlcohol,
-  ] = categories;
+  ];
+  console.log(`Created ${categories.length} categories + subcategories`);
 
-  // Sub-categories
-  const subCategories = await Promise.all([
-    prisma.category.create({ data: { name: "Соки", parentId: catDrinks.id } }),
-    prisma.category.create({ data: { name: "Вода", parentId: catDrinks.id } }),
-    prisma.category.create({ data: { name: "Сыры", parentId: catDairy.id } }),
-    prisma.category.create({ data: { name: "Колбасы", parentId: catMeat.id } }),
-  ]);
-
-  // Products (50+)
+  // ═══════════════════════════════════════════
+  // ТОВАРЫ
+  // ═══════════════════════════════════════════
   const products = [
-    // Продукты
-    {
-      barcode: "4607001234567",
-      name: "Хлеб Бородинский",
-      price: 45.9,
-      unit: Unit.PCS,
-      weightGrams: 400,
-      categoryId: catBread.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607001234568",
-      name: "Хлеб Белый",
-      price: 38.5,
-      unit: Unit.PCS,
-      weightGrams: 350,
-      categoryId: catBread.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607001234569",
-      name: "Батон Нарезной",
-      price: 42.0,
-      unit: Unit.PCS,
-      weightGrams: 300,
-      categoryId: catBread.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607001234570",
-      name: "Булочка с маком",
-      price: 28.0,
-      unit: Unit.PCS,
-      weightGrams: 80,
-      categoryId: catSweets.id,
-      inStock: true,
-    },
-
     // Молочные
     {
-      barcode: "4607002234567",
-      name: "Молоко 3.2%",
+      barcode: "4607001000001",
+      name: "Молоко 3.2% 1л",
       price: 89.9,
       unit: Unit.PCS,
-      weightGrams: 930,
+      weightGrams: 1030,
       categoryId: catDairy.id,
-      inStock: true,
     },
     {
-      barcode: "4607002234568",
-      name: "Кефир 2.5%",
+      barcode: "4607001000002",
+      name: "Кефир 2.5% 1л",
       price: 75.0,
       unit: Unit.PCS,
-      weightGrams: 930,
+      weightGrams: 1030,
       categoryId: catDairy.id,
-      inStock: true,
     },
     {
-      barcode: "4607002234569",
-      name: "Творог 5%",
+      barcode: "4607001000003",
+      name: "Творог 5% 200г",
       price: 120.0,
       unit: Unit.PCS,
       weightGrams: 200,
       categoryId: catDairy.id,
-      inStock: true,
     },
     {
-      barcode: "4607002234570",
-      name: "Сметана 15%",
+      barcode: "4607001000004",
+      name: "Сметана 15% 300г",
       price: 65.0,
       unit: Unit.PCS,
       weightGrams: 300,
       categoryId: catDairy.id,
-      inStock: true,
     },
     {
-      barcode: "4607002234571",
+      barcode: "4607001000005",
       name: "Сыр Российский",
       price: 450.0,
       unit: Unit.KG,
-      weightGrams: 1000,
+      weightGrams: 0,
       categoryId: catDairy.id,
-      inStock: true,
     },
     {
-      barcode: "4607002234572",
+      barcode: "4607001000006",
       name: "Сыр Маасдам",
       price: 520.0,
       unit: Unit.KG,
-      weightGrams: 1000,
+      weightGrams: 0,
       categoryId: catDairy.id,
-      inStock: true,
     },
     {
-      barcode: "4607002234573",
+      barcode: "4607001000007",
       name: "Масло сливочное 82.5%",
       price: 180.0,
       unit: Unit.PCS,
       weightGrams: 180,
       categoryId: catDairy.id,
-      inStock: true,
     },
     {
-      barcode: "4607002234574",
-      name: "Йогурт клубника",
+      barcode: "4607001000008",
+      name: "Йогурт клубника 250г",
       price: 55.0,
       unit: Unit.PCS,
       weightGrams: 250,
       categoryId: catDairy.id,
-      inStock: true,
+    },
+
+    // Хлеб
+    {
+      barcode: "4607002000001",
+      name: "Хлеб Бородинский",
+      price: 45.9,
+      unit: Unit.PCS,
+      weightGrams: 400,
+      categoryId: catBread.id,
+    },
+    {
+      barcode: "4607002000002",
+      name: "Хлеб Белый",
+      price: 38.5,
+      unit: Unit.PCS,
+      weightGrams: 350,
+      categoryId: catBread.id,
+    },
+    {
+      barcode: "4607002000003",
+      name: "Батон Нарезной",
+      price: 42.0,
+      unit: Unit.PCS,
+      weightGrams: 300,
+      categoryId: catBread.id,
+    },
+    {
+      barcode: "4607002000004",
+      name: "Булочка с маком",
+      price: 28.0,
+      unit: Unit.PCS,
+      weightGrams: 80,
+      categoryId: catBread.id,
     },
 
     // Мясо
     {
-      barcode: "4607003234567",
+      barcode: "4607003000001",
       name: "Куриная грудка",
       price: 280.0,
       unit: Unit.KG,
-      weightGrams: 1000,
+      weightGrams: 0,
       categoryId: catMeat.id,
-      inStock: true,
     },
     {
-      barcode: "4607003234568",
+      barcode: "4607003000002",
       name: "Фарш говяжий",
       price: 350.0,
       unit: Unit.KG,
-      weightGrams: 1000,
+      weightGrams: 0,
       categoryId: catMeat.id,
-      inStock: true,
     },
     {
-      barcode: "4607003234569",
+      barcode: "4607003000003",
       name: "Сосиски молочные",
       price: 220.0,
       unit: Unit.KG,
-      weightGrams: 500,
+      weightGrams: 0,
       categoryId: catMeat.id,
-      inStock: true,
     },
     {
-      barcode: "4607003234570",
+      barcode: "4607003000004",
       name: "Колбаса Докторская",
       price: 310.0,
       unit: Unit.KG,
-      weightGrams: 500,
+      weightGrams: 0,
       categoryId: catMeat.id,
-      inStock: true,
     },
     {
-      barcode: "4607003234571",
+      barcode: "4607003000005",
       name: "Бекон",
       price: 380.0,
       unit: Unit.KG,
-      weightGrams: 300,
+      weightGrams: 0,
       categoryId: catMeat.id,
-      inStock: true,
+    },
+
+    // Овощи и фрукты
+    {
+      barcode: "4607004000001",
+      name: "Яблоки Голден",
+      price: 95.0,
+      unit: Unit.KG,
+      weightGrams: 0,
+      categoryId: catVeg.id,
     },
     {
-      barcode: "4607003234572",
-      name: "Котлеты куриные",
-      price: 260.0,
+      barcode: "4607004000002",
+      name: "Бананы",
+      price: 85.0,
       unit: Unit.KG,
-      weightGrams: 600,
-      categoryId: catMeat.id,
-      inStock: true,
+      weightGrams: 0,
+      categoryId: catVeg.id,
+    },
+    {
+      barcode: "4607004000003",
+      name: "Помидоры",
+      price: 150.0,
+      unit: Unit.KG,
+      weightGrams: 0,
+      categoryId: catVeg.id,
+    },
+    {
+      barcode: "4607004000004",
+      name: "Огурцы",
+      price: 120.0,
+      unit: Unit.KG,
+      weightGrams: 0,
+      categoryId: catVeg.id,
+    },
+    {
+      barcode: "4607004000005",
+      name: "Морковь",
+      price: 55.0,
+      unit: Unit.KG,
+      weightGrams: 0,
+      categoryId: catVeg.id,
+    },
+    {
+      barcode: "4607004000006",
+      name: "Картофель",
+      price: 40.0,
+      unit: Unit.KG,
+      weightGrams: 0,
+      categoryId: catVeg.id,
+    },
+    {
+      barcode: "4607004000007",
+      name: "Лук репчатый",
+      price: 35.0,
+      unit: Unit.KG,
+      weightGrams: 0,
+      categoryId: catVeg.id,
+    },
+    {
+      barcode: "4607004000008",
+      name: "Капуста белая",
+      price: 30.0,
+      unit: Unit.KG,
+      weightGrams: 0,
+      categoryId: catVeg.id,
     },
 
     // Напитки
     {
-      barcode: "4607004234567",
-      name: "Сок апельсиновый",
+      barcode: "4607005000001",
+      name: "Сок апельсиновый 1л",
       price: 85.0,
       unit: Unit.PCS,
       weightGrams: 1000,
       categoryId: catDrinks.id,
-      inStock: true,
     },
     {
-      barcode: "4607004234568",
-      name: "Вода минеральная газ.",
+      barcode: "4607005000002",
+      name: "Вода минеральная газ. 0.5л",
       price: 45.0,
       unit: Unit.PCS,
       weightGrams: 500,
       categoryId: catDrinks.id,
-      inStock: true,
     },
     {
-      barcode: "4607004234569",
+      barcode: "4607005000003",
       name: "Кола 0.5л",
       price: 65.0,
       unit: Unit.PCS,
       weightGrams: 500,
       categoryId: catDrinks.id,
-      inStock: true,
     },
     {
-      barcode: "4607004234570",
-      name: "Чай чёрный",
+      barcode: "4607005000004",
+      name: "Чай чёрный 100г",
       price: 120.0,
       unit: Unit.PCS,
       weightGrams: 100,
       categoryId: catDrinks.id,
-      inStock: true,
     },
     {
-      barcode: "4607004234571",
-      name: "Кофе молотый",
+      barcode: "4607005000005",
+      name: "Кофе молотый 200г",
       price: 350.0,
       unit: Unit.PCS,
       weightGrams: 200,
       categoryId: catDrinks.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607004234572",
-      name: "Пиво светлое 0.5л",
-      price: 75.0,
-      unit: Unit.PCS,
-      weightGrams: 500,
-      categoryId: catAlcohol.id,
-      ageRestrict: 18,
-      inStock: true,
-    },
-    {
-      barcode: "4607004234573",
-      name: "Вино красное",
-      price: 450.0,
-      unit: Unit.PCS,
-      weightGrams: 750,
-      categoryId: catAlcohol.id,
-      ageRestrict: 18,
-      inStock: true,
-    },
-
-    // Овощи и фрукты
-    {
-      barcode: "4607005234567",
-      name: "Яблоки Голден",
-      price: 95.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607005234568",
-      name: "Бананы",
-      price: 85.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607005234569",
-      name: "Помидоры",
-      price: 150.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607005234570",
-      name: "Огурцы",
-      price: 120.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607005234571",
-      name: "Морковь",
-      price: 55.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607005234572",
-      name: "Картофель",
-      price: 40.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607005234573",
-      name: "Лук репчатый",
-      price: 35.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607005234574",
-      name: "Капуста белая",
-      price: 30.0,
-      unit: Unit.KG,
-      weightGrams: 1000,
-      categoryId: catVeg.id,
-      inStock: true,
     },
 
     // Бакалея
     {
-      barcode: "4607006234567",
-      name: "Рис длиннозёрный",
+      barcode: "4607006000001",
+      name: "Рис длиннозёрный 900г",
       price: 95.0,
       unit: Unit.PCS,
       weightGrams: 900,
       categoryId: catBakery.id,
-      inStock: true,
     },
     {
-      barcode: "4607006234568",
-      name: "Макароны спагетти",
+      barcode: "4607006000002",
+      name: "Макароны спагетти 500г",
       price: 65.0,
       unit: Unit.PCS,
       weightGrams: 500,
       categoryId: catBakery.id,
-      inStock: true,
     },
     {
-      barcode: "4607006234569",
-      name: "Гречка",
+      barcode: "4607006000003",
+      name: "Гречка 800г",
       price: 85.0,
       unit: Unit.PCS,
       weightGrams: 800,
       categoryId: catBakery.id,
-      inStock: true,
     },
     {
-      barcode: "4607006234570",
-      name: "Сахар белый",
+      barcode: "4607006000004",
+      name: "Сахар белый 1кг",
       price: 55.0,
       unit: Unit.PCS,
       weightGrams: 1000,
       categoryId: catBakery.id,
-      inStock: true,
     },
     {
-      barcode: "4607006234571",
-      name: "Мука пшеничная",
+      barcode: "4607006000005",
+      name: "Мука пшеничная 1кг",
       price: 60.0,
       unit: Unit.PCS,
       weightGrams: 1000,
       categoryId: catBakery.id,
-      inStock: true,
     },
     {
-      barcode: "4607006234572",
-      name: "Подсолнечное масло",
+      barcode: "4607006000006",
+      name: "Подсолнечное масло 900мл",
       price: 110.0,
       unit: Unit.PCS,
       weightGrams: 900,
       categoryId: catBakery.id,
-      inStock: true,
-    },
-    {
-      barcode: "4607006234573",
-      name: "Готовый соус томатный",
-      price: 75.0,
-      unit: Unit.PCS,
-      weightGrams: 340,
-      categoryId: catBakery.id,
-      inStock: true,
     },
 
     // Кондитерские
     {
-      barcode: "4607007234567",
-      name: "Шоколад молочный",
+      barcode: "4607007000001",
+      name: "Шоколад молочный 90г",
       price: 85.0,
       unit: Unit.PCS,
       weightGrams: 90,
       categoryId: catSweets.id,
-      inStock: true,
     },
     {
-      barcode: "4607007234568",
-      name: "Печенье овсяное",
+      barcode: "4607007000002",
+      name: "Печенье овсяное 300г",
       price: 55.0,
       unit: Unit.PCS,
       weightGrams: 300,
       categoryId: catSweets.id,
-      inStock: true,
     },
     {
-      barcode: "4607007234569",
+      barcode: "4607007000003",
       name: "Конфеты ассорти",
       price: 350.0,
       unit: Unit.KG,
-      weightGrams: 500,
+      weightGrams: 0,
       categoryId: catSweets.id,
-      inStock: true,
     },
     {
-      barcode: "4607007234570",
-      name: "Торт Наполеон",
+      barcode: "4607007000004",
+      name: "Торт Наполеон 800г",
       price: 450.0,
       unit: Unit.PCS,
       weightGrams: 800,
       categoryId: catSweets.id,
-      inStock: true,
     },
     {
-      barcode: "4607007234571",
-      name: "Мороженое пломбир",
+      barcode: "4607007000005",
+      name: "Мороженое пломбир 100г",
       price: 120.0,
       unit: Unit.PCS,
       weightGrams: 100,
       categoryId: catSweets.id,
-      inStock: true,
     },
 
     // Заморозка
     {
-      barcode: "4607008234567",
+      barcode: "4607008000001",
       name: "Пельмени",
       price: 180.0,
       unit: Unit.KG,
-      weightGrams: 500,
+      weightGrams: 0,
       categoryId: catFrozen.id,
-      inStock: true,
     },
     {
-      barcode: "4607008234568",
+      barcode: "4607008000002",
       name: "Вареники картофель",
       price: 150.0,
       unit: Unit.KG,
-      weightGrams: 500,
+      weightGrams: 0,
       categoryId: catFrozen.id,
-      inStock: true,
     },
     {
-      barcode: "4607008234569",
+      barcode: "4607008000003",
       name: "Овощная смесь",
       price: 120.0,
       unit: Unit.KG,
-      weightGrams: 400,
+      weightGrams: 0,
       categoryId: catFrozen.id,
-      inStock: true,
     },
     {
-      barcode: "4607008234570",
+      barcode: "4607008000004",
       name: "Котлеты замороженные",
       price: 200.0,
       unit: Unit.KG,
-      weightGrams: 600,
+      weightGrams: 0,
       categoryId: catFrozen.id,
-      inStock: true,
     },
   ];
 
@@ -521,38 +482,16 @@ async function main() {
   }
   console.log(`Created ${products.length} products`);
 
-  // Admins
-  const passwordHash = await bcrypt.hash("admin123", 10);
-  const superAdminHash = await bcrypt.hash("super123", 10);
-
-  await prisma.admin.create({
-    data: {
-      login: "admin",
-      passwordHash,
-      name: "Администратор",
-      qrSecret: "admin-qr-secret-001",
-      role: "admin",
-    },
-  });
-
-  await prisma.admin.create({
-    data: {
-      login: "superadmin",
-      passwordHash: superAdminHash,
-      name: "Суперадмин",
-      qrSecret: "superadmin-qr-secret-001",
-      role: "superadmin",
-    },
-  });
-  console.log("Created 2 admins");
-
-  // Loyalty cards
+  // ═══════════════════════════════════════════
+  // КАРТЫ ЛОЯЛЬНОСТИ
+  // ═══════════════════════════════════════════
   const loyaltyCards = [
     {
       cardNumber: "CARD-0001",
       phone: "+79001234567",
       name: "Иванов И.И.",
       bonusBalance: 150,
+      totalEarned: 150,
       level: LoyaltyLevel.BASIC,
       discount: 0,
     },
@@ -561,6 +500,7 @@ async function main() {
       phone: "+79001234568",
       name: "Петров П.П.",
       bonusBalance: 2500,
+      totalEarned: 2500,
       level: LoyaltyLevel.SILVER,
       discount: 3,
     },
@@ -569,6 +509,7 @@ async function main() {
       phone: "+79001234569",
       name: "Сидоров С.С.",
       bonusBalance: 5500,
+      totalEarned: 5500,
       level: LoyaltyLevel.GOLD,
       discount: 5,
     },
@@ -577,6 +518,7 @@ async function main() {
       phone: "+79001234570",
       name: "Козлова А.В.",
       bonusBalance: 80,
+      totalEarned: 80,
       level: LoyaltyLevel.BASIC,
       discount: 0,
     },
@@ -584,7 +526,8 @@ async function main() {
       cardNumber: "CARD-0005",
       phone: "+79001234571",
       name: "Новиков Д.М.",
-      bonusBalance: 3200,
+      bonusBalance: 500,
+      totalEarned: 3200,
       level: LoyaltyLevel.SILVER,
       discount: 3,
     },
