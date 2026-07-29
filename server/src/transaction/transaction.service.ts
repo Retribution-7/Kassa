@@ -127,7 +127,12 @@ export class TransactionService {
         );
       }
 
-      return transaction;
+      const earnedBonuses = card ? Math.floor(Number(finalAmount) / 50) : 0;
+
+      return {
+        ...transaction,
+        earnedBonuses,
+      };
     });
   }
 

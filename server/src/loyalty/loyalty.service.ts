@@ -31,6 +31,12 @@ export class LoyaltyService {
     return this.prisma.loyaltyCard.findFirst({ where: { cardNumber } });
   }
 
+  async findAll() {
+    return this.prisma.loyaltyCard.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+  }
+
   async adjustBonus(
     cardNumber: string,
     dto: UpdateBonusDto,

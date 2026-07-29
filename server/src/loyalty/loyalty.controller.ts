@@ -1,4 +1,7 @@
-import { Body, Controller, Get, Param, Post } from "@nestjs/common";
+import { Body, Controller, Get, Param, Post, UseGuards } from "@nestjs/common";
+import { AuthGuard } from "@nestjs/passport";
+import { Roles } from "../auth/decorators/roles.decorator";
+import { RolesGuard } from "../auth/guards/roles.guard";
 import { LoyaltyService } from "./loyalty.service";
 import { UpdateBonusDto } from "./schemas/bonus.schema";
 import { LoyaltyCreateDto } from "./schemas/loyalty.schema";
@@ -13,6 +16,13 @@ export class LoyaltyController {
     @Body() dto: UpdateBonusDto,
   ) {
     return this.loyaltyService.adjustBonus(cardNumber, dto);
+  }
+
+  @Get()
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Roles("admin", "superadmin")
+  async findAll() {
+    return this.loyaltyService.findAll();
   }
 
   @Get(":cardNumber")
