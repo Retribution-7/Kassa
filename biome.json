@@ -99,6 +99,15 @@
 
     {
       "includes": ["packages/**/*.{ts,tsx}"]
+    },
+
+    {
+      "includes": ["client/**/*.css"],
+      "css": {
+        "parser": {
+          "tailwindDirectives": true
+        }
+      }
     }
   ]
 }
