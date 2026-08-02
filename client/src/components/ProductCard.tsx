@@ -10,9 +10,9 @@ export function ProductCard({ product, onSelect }: Props) {
     <button
       type="button"
       onClick={() => onSelect(product)}
-      className="flex flex-col items-center p-3 border border-gray-200 rounded-lg bg-white cursor-pointer w-40 gap-2 hover:border-blue-400 hover:shadow-md transition-all"
+      className="group flex flex-col items-center p-4 border border-kiosk-border rounded-2xl bg-kiosk-surface cursor-pointer w-44 gap-3 hover-lift hover:border-kiosk-primary/30 transition-all duration-200"
     >
-      <div className="w-20 h-20 bg-gray-100 rounded-lg flex items-center justify-center text-3xl">
+      <div className="w-20 h-20 bg-kiosk-bg rounded-xl flex items-center justify-center text-4xl group-hover:scale-110 transition-transform duration-300">
         {product.imageUrl ? (
           <img
             src={product.imageUrl}
@@ -24,15 +24,16 @@ export function ProductCard({ product, onSelect }: Props) {
         )}
       </div>
 
-      <span className="text-sm font-medium text-center leading-tight line-clamp-2">
+      <span className="text-sm font-semibold text-center leading-tight line-clamp-2 text-kiosk-text group-hover:text-kiosk-primary transition-colors">
         {product.name}
       </span>
 
-      <span className="text-base font-bold text-gray-900">
-        {Number(product.price).toFixed(2)} ₽
+      <span className="text-lg font-bold text-kiosk-text">
+        {Number(product.price).toFixed(2)}{" "}
+        <span className="text-sm font-normal text-kiosk-text-muted">₽</span>
       </span>
 
-      <span className="text-xs text-gray-500">
+      <span className="text-xs text-kiosk-text-muted px-2 py-1 bg-kiosk-bg rounded-lg">
         {product.unit === "KG"
           ? `${product.weightGrams} г`
           : `${product.weightGrams} г / шт`}

@@ -8,14 +8,14 @@ type Props = {
 
 export function CategoryTabs({ categories, selectedId, onSelect }: Props) {
   return (
-    <div className="flex gap-2 overflow-x-auto py-2">
+    <div className="flex gap-2 overflow-x-auto py-2 scrollbar-hide">
       <button
         type="button"
         onClick={() => onSelect(undefined)}
-        className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+        className={`px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
           selectedId === undefined
-            ? "bg-blue-500 text-white"
-            : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            ? "gradient-primary text-white shadow-glow"
+            : "bg-kiosk-bg text-kiosk-text-muted hover:bg-kiosk-bg hover:text-kiosk-text border border-kiosk-border"
         }`}
       >
         Все
@@ -26,13 +26,13 @@ export function CategoryTabs({ categories, selectedId, onSelect }: Props) {
           key={cat.id}
           type="button"
           onClick={() => onSelect(cat.id)}
-          className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+          className={`px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
             selectedId === cat.id
-              ? "bg-blue-500 text-white"
-              : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+              ? "gradient-primary text-white shadow-glow"
+              : "bg-kiosk-bg text-kiosk-text-muted hover:bg-kiosk-bg hover:text-kiosk-text border border-kiosk-border"
           }`}
         >
-          {cat.icon && `${cat.icon} `}
+          {cat.icon && <span className="mr-1.5">{cat.icon}</span>}
           {cat.name}
         </button>
       ))}
