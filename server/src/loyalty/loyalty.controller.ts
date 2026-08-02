@@ -18,9 +18,9 @@ export class LoyaltyController {
     return this.loyaltyService.adjustBonus(cardNumber, dto);
   }
 
-  @Get()
   @UseGuards(AuthGuard("jwt"), RolesGuard)
   @Roles("admin", "superadmin")
+  @Get()
   async findAll() {
     return this.loyaltyService.findAll();
   }
@@ -30,6 +30,8 @@ export class LoyaltyController {
     return this.loyaltyService.getByCardNumber(cardNumber);
   }
 
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Roles("admin", "superadmin")
   @Post()
   async create(@Body() dto: LoyaltyCreateDto) {
     return this.loyaltyService.create(dto);

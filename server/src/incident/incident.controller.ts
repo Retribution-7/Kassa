@@ -9,6 +9,8 @@ import {
   UseGuards,
 } from "@nestjs/common";
 import { AuthGuard } from "@nestjs/passport";
+import { Roles } from "../auth/decorators/roles.decorator";
+import { RolesGuard } from "../auth/guards/roles.guard";
 import { IncidentService } from "./incident.service";
 import {
   CreateIncidentDto,
@@ -24,12 +26,15 @@ export class IncidentController {
     return this.incidentService.create(dto);
   }
 
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Roles("admin", "superadmin")
   @Get()
   async findAll() {
     return this.incidentService.findAll();
   }
 
-  @UseGuards(AuthGuard("jwt"))
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Roles("admin", "superadmin")
   @Post(":id/resolve")
   async resolve(
     @Param("id", ParseUUIDPipe) id: string,

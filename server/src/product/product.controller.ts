@@ -8,7 +8,11 @@ import {
   Post,
   Put,
   Query,
+  UseGuards,
 } from "@nestjs/common";
+import { AuthGuard } from "@nestjs/passport";
+import { Roles } from "../auth/decorators/roles.decorator";
+import { RolesGuard } from "../auth/guards/roles.guard";
 import { ProductService } from "./product.service";
 import { CreateProductDto, UpdateProductDto } from "./schemas/product.schema";
 import { ListProductsQueryDto } from "./schemas/product-pagination.schema";
@@ -17,11 +21,15 @@ import { ListProductsQueryDto } from "./schemas/product-pagination.schema";
 export class ProductController {
   constructor(private readonly productService: ProductService) {}
 
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Roles("admin", "superadmin")
   @Post()
   async create(@Body() dto: CreateProductDto) {
     return this.productService.create(dto);
   }
 
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Roles("admin", "superadmin")
   @Put(":id")
   async update(
     @Param("id", ParseUUIDPipe) id: string,
@@ -45,6 +53,8 @@ export class ProductController {
     return this.productService.findByBarcode(code);
   }
 
+  @UseGuards(AuthGuard("jwt"), RolesGuard)
+  @Roles("admin", "superadmin")
   @Delete(":id")
   async delete(@Param("id", ParseUUIDPipe) id: string) {
     return this.productService.deleteById(id);
