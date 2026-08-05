@@ -27,9 +27,14 @@ export function useWeightCheck() {
   const allConfirmed =
     items.length > 0 &&
     items.every((i) => i.status === CartItemStatus.CONFIRMED);
+  const noPending = items.length === 0 || allConfirmed;
   const weightDropped =
     allConfirmed &&
     actualWeight < expectedWeight - tolerance &&
+    status === "mismatch";
+  const weightIncreased =
+    noPending &&
+    actualWeight > expectedWeight + tolerance &&
     status === "mismatch";
 
   useEffect(() => {
@@ -80,5 +85,6 @@ export function useWeightCheck() {
     isWithinTolerance: status === "ok",
     status,
     weightDropped,
+    weightIncreased,
   };
 }

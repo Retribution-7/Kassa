@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { CartItemRow } from "../components/CartItem";
 import { DevWeightPanel } from "../components/DevWeightPanel";
+import { ScanFirstModal } from "../components/ScanFirstModal";
 import { WeightIndicator } from "../components/WeightIndicator";
 import { WeightWarningModal } from "../components/WeightWarningModal";
 import { useWeightCheck } from "../hooks/useWeightCheck";
@@ -19,7 +20,8 @@ export function KioskPage() {
   const hasConfirmedItems = useCartStore(cartSelectors.hasConfirmedItems);
   const hasPendingItems = useCartStore(cartSelectors.hasPendingItems);
 
-  const { expectedWeight, status, weightDropped } = useWeightCheck();
+  const { expectedWeight, status, weightDropped, weightIncreased } =
+    useWeightCheck();
   const currentWeight = useWeightControlStore((s) => s.currentWeight);
   const isStable = useWeightControlStore((s) => s.isStable);
 
@@ -309,6 +311,7 @@ export function KioskPage() {
 
       <DevWeightPanel />
       {weightDropped && <WeightWarningModal />}
+      {weightIncreased && <ScanFirstModal />}
     </div>
   );
 }
