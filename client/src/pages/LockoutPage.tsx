@@ -1,84 +1,35 @@
-import { useState } from "react";
 import { useNavigate } from "react-router";
-import { api } from "../services/api";
-import { authSelectors, useAuthStore } from "../store/useAuthStore";
-import { useCartStore } from "../store/useCartStore";
+import { useIncidentResolution } from "../hooks/useIncidentResolution";
 import { useLockStateStore } from "../store/useLockStateStore";
-import { useWeightControlStore } from "../store/useWeightControlStore";
 
 export function LockoutPage() {
   const navigate = useNavigate();
 
-  const setAuth = useAuthStore((s) => s.setAuth);
-  const isAuthenticated = useAuthStore(authSelectors.isAuthenticated);
-
   const incident = useLockStateStore((s) => s.incident);
   const clearLock = useLockStateStore((s) => s.clearLock);
 
-  const currentWeight = useWeightControlStore((s) => s.currentWeight);
-  const resetWeight = useWeightControlStore((s) => s.updateWeight);
+  const {
+    isAuthenticated,
+    qrToken,
+    setQrToken,
+    authError,
+    actionError,
+    resolving,
+    handleVerifyQR,
+    handleResolve,
+  } = useIncidentResolution();
 
-  const clearCart = useCartStore((s) => s.clearCart);
-  const removeItem = useCartStore((s) => s.removeItem);
-  const confirmItem = useCartStore((s) => s.confirmItem);
-  const items = useCartStore((s) => s.items);
-
-  const [qrToken, setQrToken] = useState("");
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [actionError, setActionError] = useState<string | null>(null);
-  const [resolved, setResolved] = useState(false);
-  const [resolving, setResolving] = useState(false);
-
-  const handleVerifyQR = async () => {
-    if (!qrToken.trim()) return;
-    setAuthError(null);
-
-    try {
-      const { data } = await api.post("/auth/verify-qr", { token: qrToken });
-      setAuth(data.access_token, data.admin);
-    } catch {
-      setAuthError("Неверный QR-код. Попробуйте ещё раз.");
-    }
-  };
-
-  const handleResolve = async (resolution: string) => {
-    if (!incident) return;
-    setActionError(null);
-    setResolving(true);
-
-    try {
-      await api.post(`/incidents/${incident.id}/resolve`, {
-        resolution,
-        resolvedById: "admin",
-      });
-
-      if (resolution === "confirm") {
-        confirmItem(items[items.length - 1]?.product.id, currentWeight);
-        resetWeight(currentWeight, true);
-      } else if (resolution === "remove_item") {
-        const lastItem = items[items.length - 1];
-        if (lastItem) removeItem(lastItem.product.id);
-      } else if (resolution === "clear") {
-        clearCart();
-        resetWeight(0, true);
-      }
-
-      clearLock();
-      setResolved(true);
-
+  const handleResolveAndNavigate = async (
+    resolution: "confirm" | "remove_item" | "clear",
+  ) => {
+    await handleResolve(resolution, () => {
       if (resolution === "clear") {
         navigate("/");
       } else {
         navigate("/kiosk");
       }
-    } catch {
-      setActionError("Ошибка при разрешении инцидента.");
-    } finally {
-      setResolving(false);
-    }
+    });
   };
-
-  if (resolved) return null;
 
   return (
     <div className="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
@@ -267,7 +218,7 @@ export function LockoutPage() {
             <div className="space-y-3">
               <button
                 type="button"
-                onClick={() => handleResolve("confirm")}
+                onClick={() => handleResolveAndNavigate("confirm")}
                 disabled={resolving}
                 className="w-full py-4 bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold rounded-xl hover:bg-emerald-100 active:scale-[0.98] transition-all flex items-center gap-3 disabled:opacity-50"
               >
@@ -297,7 +248,7 @@ export function LockoutPage() {
 
               <button
                 type="button"
-                onClick={() => handleResolve("remove_item")}
+                onClick={() => handleResolveAndNavigate("remove_item")}
                 disabled={resolving}
                 className="w-full py-4 bg-amber-50 border border-amber-200 text-amber-700 font-semibold rounded-xl hover:bg-amber-100 active:scale-[0.98] transition-all flex items-center gap-3 disabled:opacity-50"
               >
@@ -327,7 +278,7 @@ export function LockoutPage() {
 
               <button
                 type="button"
-                onClick={() => handleResolve("clear")}
+                onClick={() => handleResolveAndNavigate("clear")}
                 disabled={resolving}
                 className="w-full py-4 bg-red-50 border border-red-200 text-red-700 font-semibold rounded-xl hover:bg-red-100 active:scale-[0.98] transition-all flex items-center gap-3 disabled:opacity-50"
               >

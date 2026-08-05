@@ -87,9 +87,7 @@ export const cartSelectors = {
   items: (state: CartStore) => state.items,
   loyaltyId: (state: CartStore) => state.loyaltyId,
   expectedWeight: (state: CartStore) =>
-    state.items
-      .filter((i) => i.status === CartItemStatus.CONFIRMED)
-      .reduce((sum, i) => sum + i.expectedWeightGrams, 0),
+    state.items.reduce((sum, i) => sum + i.expectedWeightGrams, 0),
   totalSum: (state: CartStore) =>
     state.items.reduce((sum, i) => {
       if (i.product.unit === ProductUnit.KG)

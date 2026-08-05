@@ -24,13 +24,21 @@ export function useWeightCheck() {
   const setLock = useLockStateStore((s) => s.setLock);
   const prevStatusRef = useRef<WeightCheckStatus>(status);
 
+  const allConfirmed =
+    items.length > 0 &&
+    items.every((i) => i.status === CartItemStatus.CONFIRMED);
+  const weightDropped =
+    allConfirmed &&
+    actualWeight < expectedWeight - tolerance &&
+    status === "mismatch";
+
   useEffect(() => {
     if (hasPendingItems) {
       const weightDelta = actualWeight - expectedWeight;
       const pendingItem = items.find(
         (i) => i.status === CartItemStatus.PENDING,
       );
-      if (Math.abs(weightDelta - pendingItem!.expectedWeightGrams) <= tolerance)
+      if (Math.abs(weightDelta) <= tolerance)
         confirmItem(pendingItem!.product.id);
     }
     if (
@@ -71,5 +79,6 @@ export function useWeightCheck() {
     difference: Math.abs(expectedWeight - actualWeight),
     isWithinTolerance: status === "ok",
     status,
+    weightDropped,
   };
 }

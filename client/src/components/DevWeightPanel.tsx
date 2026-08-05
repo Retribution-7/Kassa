@@ -17,7 +17,7 @@ export function DevWeightPanel() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 animate-slide-up">
+    <div className="fixed bottom-4 right-4 z-[60] animate-slide-up">
       <div className="bg-kiosk-surface/95 backdrop-blur-xl border border-kiosk-border rounded-2xl shadow-2xl overflow-hidden">
         {/* Header */}
         <button
