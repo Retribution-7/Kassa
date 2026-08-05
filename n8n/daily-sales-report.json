@@ -1,0 +1,126 @@
+{
+  "name": "Daily Sales Report",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 12 * * *"
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Daily 12:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const now = new Date();\nconst moscowOffset = 3 * 60 * 60 * 1000;\nconst moscowNow = new Date(now.getTime() + moscowOffset);\n\nconst yesterday = new Date(moscowNow);\nyesterday.setDate(yesterday.getDate() - 1);\nyesterday.setHours(0, 0, 0, 0);\n\nconst today = new Date(moscowNow);\ntoday.setHours(0, 0, 0, 0);\n\nconst from = yesterday.toISOString();\nconst to = today.toISOString();\n\nreturn [{ json: { from, to } }];"
+      },
+      "id": "code-dates",
+      "name": "Calculate Dates",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [220, 0]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://host.docker.internal:3001/api/transaction/report/daily?from={{ $json.from }}&to={{ $json.to }}",
+        "options": {}
+      },
+      "id": "http-request",
+      "name": "Fetch Report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [440, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst s = data.summary;\nconst period = data.period;\n\nconst pad = (n) => String(n).padStart(2, '0');\n\nconst formatDate = (iso) => {\n  const d = new Date(iso);\n  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;\n};\n\nconst formatMoney = (v) => {\n  const num = Number(v);\n  if (num >= 1000000) return (num / 1000000).toFixed(2) + ' млн ₽';\n  if (num >= 1000) return (num / 1000).toFixed(1) + ' тыс ₽';\n  return num.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₽';\n};\n\nconst formatWeight = (g) => {\n  if (g >= 1000000) return (g / 1000000).toFixed(1) + ' т';\n  if (g >= 1000) return (g / 1000).toFixed(1) + ' кг';\n  return g + ' г';\n};\n\nconst bar = (value, max, length = 10) => {\n  if (max === 0) return '';\n  const filled = Math.round((value / max) * length);\n  return '█'.repeat(filled) + '░'.repeat(length - filled);\n};\n\nconst dayName = (iso) => {\n  const days = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];\n  return days[new Date(iso).getDay()];\n};\n\nlet msg = '';\nmsg += '━━━━━━━━━━━━━━━━━━━━\\n';\nmsg += '📊 *ЕЖЕДНЕВНЫЙ ОТЧЁТ*\\n';\nmsg += '━━━━━━━━━━━━━━━━━━━━\\n\\n';\n\nconst d = new Date(period.from);\nmsg += `📅 *${formatDate(period.from)} (${dayName(period.from)})*\\n`;\nmsg += `      — ${formatDate(period.to)}\\n\\n`;\n\nmsg += '┌─────────────────────┐\\n';\nmsg += '│     *ОБЩАЯ СВОДКА*    │\\n';\nmsg += '├─────────────────────┤\\n';\nmsg += `│ 💰 Выручка:\\n│    ${formatMoney(s.finalAmount)}\\n`;\nmsg += `│ 🧾 Транзакций: ${s.totalTransactions}\\n`;\nmsg += `│ 💳 Средний чек: ${formatMoney(s.avgCheck)}\\n`;\nmsg += `│ ⚖️ Вес: ${formatWeight(s.totalWeightG)}\\n`;\nmsg += '└─────────────────────┘\\n\\n';\n\nif (data.topProducts.length > 0) {\n  const maxQty = Math.max(...data.topProducts.map(p => p.quantitySold));\n  msg += '🏆 *ТОП-5 ТОВАРОВ*\\n';\n  msg += '─────────────────\\n';\n  data.topProducts.forEach((p, i) => {\n    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `  ${i + 1}.`;\n    const b = bar(p.quantitySold, maxQty, 8);\n    msg += `${medal} *${p.name}*\\n`;\n    msg += `   ${b} ${p.quantitySold} шт\\n`;\n    msg += `   ${formatMoney(p.revenue)}\\n\\n`;\n  });\n}\n\nif (data.incidents.total > 0) {\n  msg += '⚠️ *ИНЦИДЕНТЫ*\\n';\n  msg += '─────────────────\\n';\n  msg += `🚫 Всего: ${data.incidents.total}\\n\\n`;\n}\n\nif (data.paymentMethods.length > 0) {\n  msg += '💳 *СПОСОБЫ ОПЛАТЫ*\\n';\n  msg += '─────────────────\\n';\n  data.paymentMethods.forEach((p) => {\n    const pct = s.totalTransactions > 0 \n      ? Math.round((p.count / s.totalTransactions) * 100) \n      : 0;\n    msg += `• ${p.method}: ${p.count} шт (${pct}%) — ${formatMoney(p.total)}\\n`;\n  });\n}\n\nmsg += '\\n━━━━━━━━━━━━━━━━━━━━\\n';\nmsg += '_Автоматический отчёт · Касса_\\n';\n\nreturn [{ json: { message: msg } }];"
+      },
+      "id": "code-format",
+      "name": "Format Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [660, 0]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "6396825091",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "telegram-send",
+      "name": "Send to Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [880, 0],
+      "credentials": {
+        "telegramApi": {
+          "id": "aIgiql93RN4u8mJ9",
+          "name": "Telegram Bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 12:00": {
+      "main": [
+        [
+          {
+            "node": "Calculate Dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Dates": {
+      "main": [
+        [
+          {
+            "node": "Fetch Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Report": {
+      "main": [
+        [
+          {
+            "node": "Format Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Report": {
+      "main": [
+        [
+          {
+            "node": "Send to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Moscow"
+  }
+}

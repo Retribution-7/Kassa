@@ -37,6 +37,12 @@ export class TransactionController {
     return this.transactionService.getReport(dto);
   }
 
+  // Публичный endpoint для n8n (без авторизации)
+  @Get("report/daily")
+  async getDailyReport(@Query() dto: ReportQueryDto) {
+    return this.transactionService.getReport(dto);
+  }
+
   @UseGuards(AuthGuard("jwt"), RolesGuard)
   @Roles("admin", "superadmin")
   @Get(":id")

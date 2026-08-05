@@ -137,11 +137,14 @@ export class TransactionService {
   }
 
   async getReport(dto: ReportQueryDto) {
+    const where = {
+      createdAt: { gte: new Date(dto.from), lte: new Date(dto.to) },
+      status: TransactionStatus.COMPLETED,
+    };
+
+    // Основная сводка
     const result = await this.prisma.transaction.aggregate({
-      where: {
-        createdAt: { gte: new Date(dto.from), lte: new Date(dto.to) },
-        status: TransactionStatus.COMPLETED,
-      },
+      where,
       _sum: { finalAmount: true, totalWeightG: true },
       _count: true,
     });
@@ -150,11 +153,61 @@ export class TransactionService {
       _count: totalTransactions,
     } = result;
 
+    // Топ-5 товаров по количеству проданных
+    const topProductsRaw = await this.prisma.transactionItem.groupBy({
+      by: ["productId", "productName"],
+      where: {
+        transaction: where,
+      },
+      _sum: { quantity: true, subtotal: true },
+      _count: true,
+      orderBy: { _sum: { quantity: "desc" } },
+      take: 5,
+    });
+
+    const topProducts = topProductsRaw.map((item) => ({
+      productId: item.productId,
+      name: item.productName,
+      quantitySold: Number(item._sum.quantity),
+      revenue: Number(item._sum.subtotal),
+    }));
+
+    // Разбивка по способам оплаты
+    const paymentMethodsRaw = await this.prisma.transaction.groupBy({
+      by: ["paymentMethod"],
+      where,
+      _count: true,
+      _sum: { finalAmount: true },
+      orderBy: { _count: { paymentMethod: "desc" } },
+    });
+
+    const paymentMethods = paymentMethodsRaw.map((item) => ({
+      method: item.paymentMethod,
+      count: item._count,
+      total: Number(item._sum.finalAmount),
+    }));
+
+    // Инциденты за период
+    const incidentsCount = await this.prisma.weightIncident.count({
+      where: {
+        createdAt: { gte: new Date(dto.from), lte: new Date(dto.to) },
+      },
+    });
+
     return {
       period: { from: dto.from, to: dto.to },
-      totalTransactions,
-      totalWeightG,
-      finalAmount,
+      summary: {
+        totalTransactions,
+        totalWeightG: totalWeightG ?? 0,
+        finalAmount: finalAmount ?? 0,
+        avgCheck:
+          totalTransactions > 0
+            ? Number(finalAmount ?? 0) / totalTransactions
+            : 0,
+      },
+      topProducts,
+      paymentMethods,
+      incidents: { total: incidentsCount },
     };
   }
 
