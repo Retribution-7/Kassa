@@ -9,9 +9,10 @@ import { CartItemStatus } from "../types/cart";
 
 export type WeightCheckStatus = "ok" | "mismatch" | "waiting";
 
-export function useWeightCheck() {
+export function useWeightCheck({ enableLock = true } = {}) {
   const expectedWeight = useCartStore(cartSelectors.expectedWeight);
   const actualWeight = useWeightControlStore((s) => s.currentWeight);
+  const isStable = useWeightControlStore((s) => s.isStable);
   const status = useWeightControlStore(
     weightControlSelector.status(expectedWeight),
   );
@@ -38,15 +39,16 @@ export function useWeightCheck() {
     status === "mismatch";
 
   useEffect(() => {
-    if (hasPendingItems) {
+    if (hasPendingItems && isStable) {
       const weightDelta = actualWeight - expectedWeight;
       const pendingItem = items.find(
         (i) => i.status === CartItemStatus.PENDING,
       );
-      if (Math.abs(weightDelta) <= tolerance)
-        confirmItem(pendingItem!.product.id);
+      if (pendingItem && Math.abs(weightDelta) <= tolerance)
+        confirmItem(pendingItem.product.id);
     }
     if (
+      enableLock &&
       status === "mismatch" &&
       prevStatusRef.current !== "mismatch" &&
       !isLocked &&
@@ -68,6 +70,7 @@ export function useWeightCheck() {
     prevStatusRef.current = status;
   }, [
     hasPendingItems,
+    isStable,
     items,
     status,
     isLocked,
@@ -76,6 +79,7 @@ export function useWeightCheck() {
     setLock,
     confirmItem,
     tolerance,
+    enableLock,
   ]);
 
   return {

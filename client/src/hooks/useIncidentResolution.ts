@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { api } from "../services/api";
 import { authSelectors, useAuthStore } from "../store/useAuthStore";
-import { useCartStore } from "../store/useCartStore";
+import { cartSelectors, useCartStore } from "../store/useCartStore";
 import { useLockStateStore } from "../store/useLockStateStore";
 import { useWeightControlStore } from "../store/useWeightControlStore";
+import { CartItemStatus } from "../types/cart";
 
 type Resolution = "confirm" | "remove_item" | "clear";
 
@@ -20,7 +21,7 @@ export function useIncidentResolution() {
   const clearCart = useCartStore((s) => s.clearCart);
   const removeItem = useCartStore((s) => s.removeItem);
   const confirmItem = useCartStore((s) => s.confirmItem);
-  const items = useCartStore((s) => s.items);
+  const items = useCartStore(cartSelectors.items);
 
   const [qrToken, setQrToken] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
@@ -51,14 +52,30 @@ export function useIncidentResolution() {
       }
 
       if (resolution === "confirm") {
-        const lastItem = items[items.length - 1];
-        if (lastItem) {
-          confirmItem(lastItem.product.id, currentWeight);
+        const pendingItem = items.find(
+          (i) => i.status === CartItemStatus.PENDING,
+        );
+        if (pendingItem) {
+          confirmItem(pendingItem.product.id, currentWeight);
           resetWeight(currentWeight, true);
+        } else {
+          // All items already confirmed — just reset weight to match expected
+          const expected = items.reduce(
+            (sum, i) => sum + i.expectedWeightGrams,
+            0,
+          );
+          resetWeight(expected, true);
         }
       } else if (resolution === "remove_item") {
-        const lastItem = items[items.length - 1];
-        if (lastItem) removeItem(lastItem.product.id);
+        const pendingItem = items.find(
+          (i) => i.status === CartItemStatus.PENDING,
+        );
+        if (pendingItem) {
+          removeItem(pendingItem.product.id);
+        } else if (items.length > 0) {
+          // All confirmed — remove the last item
+          removeItem(items[items.length - 1].product.id);
+        }
       } else if (resolution === "clear") {
         clearCart();
         resetWeight(0, true);
