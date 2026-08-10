@@ -5,14 +5,15 @@ import { ProductCard } from "../components/ProductCard";
 import { WeightInputDialog } from "../components/WeightInputDialog";
 import { useProducts } from "../hooks/useProducts";
 import { api } from "../services/api";
-import { useCartStore } from "../store/useCartStore";
+import { cartSelectors, useCartStore } from "../store/useCartStore";
 import type { Category, Product } from "../types";
 import { ProductUnit } from "../types/product";
 
 export function CatalogPage() {
   const navigate = useNavigate();
   const addPending = useCartStore((s) => s.addPending);
-  const items = useCartStore((s) => s.items);
+  const items = useCartStore(cartSelectors.items);
+  const hasPendingItems = useCartStore(cartSelectors.hasPendingItems);
 
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState<
@@ -20,6 +21,7 @@ export function CatalogPage() {
   >();
   const [weightDialogProduct, setWeightDialogProduct] =
     useState<Product | null>(null);
+  const [pendingWarning, setPendingWarning] = useState(false);
 
   const { products, loading } = useProducts(selectedCategoryId);
 
@@ -28,6 +30,11 @@ export function CatalogPage() {
   }, []);
 
   const handleProductSelect = (product: (typeof products)[0]) => {
+    if (hasPendingItems) {
+      setPendingWarning(true);
+      setTimeout(() => setPendingWarning(false), 3000);
+      return;
+    }
     if (product.unit === ProductUnit.KG) {
       setWeightDialogProduct(product);
       return;
@@ -38,6 +45,12 @@ export function CatalogPage() {
 
   const handleWeightConfirm = (weightGrams: number) => {
     if (!weightDialogProduct) return;
+    if (hasPendingItems) {
+      setPendingWarning(true);
+      setTimeout(() => setPendingWarning(false), 3000);
+      setWeightDialogProduct(null);
+      return;
+    }
     addPending(weightDialogProduct, weightGrams);
     setWeightDialogProduct(null);
     navigate("/kiosk");
@@ -112,6 +125,33 @@ export function CatalogPage() {
           </div>
         </div>
       </div>
+
+      {/* Pending warning */}
+      {pendingWarning && (
+        <div className="max-w-6xl mx-auto px-6 pt-3 animate-slide-down">
+          <div className="px-4 py-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center shrink-0">
+              <svg
+                className="w-4 h-4 text-amber-600"
+                fill="none"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"
+                />
+              </svg>
+            </div>
+            <p className="text-sm font-medium text-amber-700">
+              Положите предыдущий товар на весы перед добавлением нового
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Categories */}
       <div className="max-w-6xl mx-auto px-6 pt-4">
