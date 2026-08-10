@@ -7,7 +7,7 @@ type CartStore = {
   items: CartItem[];
   loyaltyId: string | null;
 
-  addPending: (product: Product) => void;
+  addPending: (product: Product, customWeightGrams?: number) => void;
   confirmItem: (productId: string, actualWeight?: number) => void;
   removeItem: (productId: string) => void;
   clearCart: () => void;
@@ -18,8 +18,9 @@ export const useCartStore = create<CartStore>((set) => ({
   items: [],
   loyaltyId: null,
 
-  addPending: (product) => {
+  addPending: (product, customWeightGrams) => {
     set((state) => {
+      const weight = customWeightGrams ?? product.weightGrams;
       const index = state.items.findIndex(
         (item) => item.product.id === product.id,
       );
@@ -30,14 +31,13 @@ export const useCartStore = create<CartStore>((set) => ({
         items[index] = {
           ...items[index],
           quantity: items[index].quantity + 1,
-          expectedWeightGrams:
-            items[index].expectedWeightGrams + product.weightGrams,
+          expectedWeightGrams: items[index].expectedWeightGrams + weight,
         };
       } else {
         items.push({
           product,
           quantity: 1,
-          expectedWeightGrams: product.weightGrams,
+          expectedWeightGrams: weight,
           status: CartItemStatus.PENDING,
           addedAt: new Date(),
         });

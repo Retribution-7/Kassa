@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { CategoryTabs } from "../components/CategoryTabs";
 import { ProductCard } from "../components/ProductCard";
+import { WeightInputDialog } from "../components/WeightInputDialog";
 import { useProducts } from "../hooks/useProducts";
 import { api } from "../services/api";
 import { useCartStore } from "../store/useCartStore";
-import type { Category } from "../types";
+import type { Category, Product } from "../types";
+import { ProductUnit } from "../types/product";
 
 export function CatalogPage() {
   const navigate = useNavigate();
@@ -16,6 +18,8 @@ export function CatalogPage() {
   const [selectedCategoryId, setSelectedCategoryId] = useState<
     string | undefined
   >();
+  const [weightDialogProduct, setWeightDialogProduct] =
+    useState<Product | null>(null);
 
   const { products, loading } = useProducts(selectedCategoryId);
 
@@ -24,8 +28,23 @@ export function CatalogPage() {
   }, []);
 
   const handleProductSelect = (product: (typeof products)[0]) => {
+    if (product.unit === ProductUnit.KG) {
+      setWeightDialogProduct(product);
+      return;
+    }
     addPending(product);
     navigate("/kiosk");
+  };
+
+  const handleWeightConfirm = (weightGrams: number) => {
+    if (!weightDialogProduct) return;
+    addPending(weightDialogProduct, weightGrams);
+    setWeightDialogProduct(null);
+    navigate("/kiosk");
+  };
+
+  const handleWeightCancel = () => {
+    setWeightDialogProduct(null);
   };
 
   return (
@@ -160,6 +179,13 @@ export function CatalogPage() {
           </div>
         )}
       </div>
+      {weightDialogProduct && (
+        <WeightInputDialog
+          product={weightDialogProduct}
+          onConfirm={handleWeightConfirm}
+          onCancel={handleWeightCancel}
+        />
+      )}
     </div>
   );
 }
