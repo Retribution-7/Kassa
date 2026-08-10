@@ -90,9 +90,10 @@ export const cartSelectors = {
     state.items.reduce((sum, i) => sum + i.expectedWeightGrams, 0),
   totalSum: (state: CartStore) =>
     state.items.reduce((sum, i) => {
+      const price = Number(i.product.price) || 0;
       if (i.product.unit === ProductUnit.KG)
-        return sum + Number(i.product.price) * (i.expectedWeightGrams / 1000);
-      else return sum + Number(i.product.price) * i.quantity;
+        return sum + price * (i.expectedWeightGrams / 1000);
+      else return sum + price * i.quantity;
     }, 0),
   hasPendingItems: (state: CartStore) =>
     state.items.some((i) => i.status === CartItemStatus.PENDING),

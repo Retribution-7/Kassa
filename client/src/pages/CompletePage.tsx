@@ -33,7 +33,7 @@ export function CompletePage() {
         if (prev <= 1) {
           clearInterval(interval);
           navigate("/");
-          return 0;
+          return prev;
         }
         return prev - 1;
       });
@@ -176,7 +176,7 @@ export function CompletePage() {
         </div>
 
         {/* Earned bonuses */}
-        {transaction.earnedBonuses && transaction.earnedBonuses > 0 && (
+        {(transaction.earnedBonuses ?? 0) > 0 && (
           <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 flex items-center gap-3 animate-slide-up stagger-2">
             <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
               <svg

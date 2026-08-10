@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 import { useIncidentResolution } from "../hooks/useIncidentResolution";
 import { useWeightCheck } from "../hooks/useWeightCheck";
 import { useAuthStore } from "../store/useAuthStore";
@@ -17,7 +17,7 @@ export function WeightWarningModal() {
     handleResolve,
   } = useIncidentResolution();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     logout();
   }, [logout]);
 

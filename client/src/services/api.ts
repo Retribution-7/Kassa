@@ -16,8 +16,8 @@ api.interceptors.request.use(
       if (token) {
         config.headers.Authorization = `Bearer ${token}`;
       }
-    } catch (error) {
-      throw new Error("Failed to parse auth storage", { cause: error });
+    } catch {
+      // corrupted localStorage — proceed without auth
     }
 
     return config;

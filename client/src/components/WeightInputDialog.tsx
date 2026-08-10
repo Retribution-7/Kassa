@@ -12,7 +12,8 @@ export function WeightInputDialog({ product, onConfirm, onCancel }: Props) {
   const price = Number(product.price);
 
   const parsedGrams = Number.parseInt(grams, 10);
-  const isValid = !Number.isNaN(parsedGrams) && parsedGrams >= 1;
+  const isValid =
+    !Number.isNaN(parsedGrams) && parsedGrams >= 1 && parsedGrams <= 30000;
   const subtotal = isValid ? (price * parsedGrams) / 1000 : 0;
 
   const handleConfirm = () => {

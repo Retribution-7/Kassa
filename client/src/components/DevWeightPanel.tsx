@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useWeightControlStore } from "../store/useWeightControlStore";
 
 export function DevWeightPanel() {
@@ -6,6 +6,10 @@ export function DevWeightPanel() {
   const updateWeight = useWeightControlStore((s) => s.updateWeight);
   const [inputValue, setInputValue] = useState(String(currentWeight));
   const [collapsed, setCollapsed] = useState(false);
+
+  useEffect(() => {
+    setInputValue(String(currentWeight));
+  }, [currentWeight]);
 
   const applyWeight = () => {
     const parsed = Number.parseInt(inputValue, 10);

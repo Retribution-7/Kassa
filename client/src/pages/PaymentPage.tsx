@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { useWeightCheck } from "../hooks/useWeightCheck";
 import { api } from "../services/api";
 import { cartSelectors, useCartStore } from "../store/useCartStore";
-import type { ProductUnit } from "../types/product";
+import { ProductUnit } from "../types/product";
 
 export function PaymentPage() {
   const navigate = useNavigate();
@@ -13,7 +13,9 @@ export function PaymentPage() {
   const loyaltyId = useCartStore(cartSelectors.loyaltyId);
   const clearCart = useCartStore((s) => s.clearCart);
 
-  const { expectedWeight, actualWeight, isWithinTolerance } = useWeightCheck();
+  const { expectedWeight, actualWeight, isWithinTolerance } = useWeightCheck({
+    enableLock: false,
+  });
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +37,7 @@ export function PaymentPage() {
         items: confirmedItems.map((i) => ({
           productId: i.product.id,
           quantity:
-            i.product.unit === ("KG" as ProductUnit)
+            i.product.unit === ProductUnit.KG
               ? (i.expectedWeightGrams / 1000).toFixed(2)
               : String(i.quantity),
         })),
